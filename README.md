@@ -10,3 +10,7 @@ Appli pour apprendre l'anglais quand on parle français : 10 nouveaux mots par j
 ## Sources
 
 Fréquences des mots : wordfreq, données CC BY-SA 4.0. Globe : Natural Earth et NASA. Mémoire : FSRS-6.
+
+## Sauvegarde
+
+Rien n'est envoyé en ligne : si l'appli est supprimée du téléphone, la progression part avec. Dans les réglages, « Sauvegarde » permet de la garder dans un fichier ou un texte, puis de la récupérer.
