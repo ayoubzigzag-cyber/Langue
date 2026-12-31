@@ -4,7 +4,7 @@ const lire = s => s.trim().split("\n").map(l => l.split("|"));
 // phrase à trous | bonne réponse | deux erreurs classiques
 export const PHRASES = [`My brother ___ in a hospital.|works|work|working
 ___ you live near here?|Do|Are|Does
-I ___ see her at the party.|didn't|don't|wasn't
+I ___ see her at the party last night.|didn't|don't|wasn't
 We ___ a great movie last week.|saw|seen|see
 This bag is ___ than the other one.|heavier|more heavy|heaviest
 I've had this phone ___ two years.|for|since|from
@@ -17,7 +17,7 @@ She enjoys ___ in the morning.|running|to run|run`,
 `My sister ___ three languages.|speaks|speak|speaking
 ___ your parents like the house?|Do|Are|Does
 He ___ call me yesterday.|didn't|doesn't|wasn't
-I ___ my keys on the bus.|left|leaved|leave
+I ___ my keys on the bus yesterday.|left|leaved|leave
 Your room is ___ than mine.|bigger|more big|biggest
 She has lived here ___ 2015.|since|for|from
 We ___ visit my uncle next Sunday.|are going to|go to|going
@@ -35,7 +35,7 @@ He's been asleep ___ ten hours.|for|since|from
 Don't worry, I ___ tell him.|won't|don't will|am not
 She ___ wear a uniform at work.|has to|have to|must to
 Why ___ so early?|did they leave|they left|did they left
-I ___ finished yet.|haven't|didn't|am not
+I ___ finished yet.|haven't|didn't|don't
 What ___ you do if you won a million dollars?|would|will|did
 I hope ___ you again soon.|to see|seeing|see`,
 `The shop ___ at six.|closes|close|closing
@@ -52,7 +52,7 @@ If I ___ you, I would say yes.|were|am|would be
 Do you mind ___ the window?|opening|to open|open`,
 `My neighbor ___ his car every Sunday.|washes|wash|washing
 ___ it rain a lot here?|Does|Do|Is
-I ___ hear the phone.|didn't|don't|wasn't
+I ___ hear the phone last night.|didn't|don't|wasn't
 He ___ the wrong bus.|took|taked|taken
 This exercise is ___ than the last one.|easier|more easy|easiest
 I've known her ___ ten years.|for|since|from

@@ -1,6 +1,6 @@
 # Mille
 
-Appli pour apprendre l'anglais quand on parle français : 10 nouveaux mots par jour au maximum, révisions espacées, phrases, écoute et oral. La progression reste sur le téléphone.
+Appli pour apprendre l'anglais et le néerlandais quand on parle français : 10 nouveaux mots par jour au maximum, révisions espacées, phrases, écoute et oral. La progression reste sur le téléphone, une par langue.
 
 ## Installer sur iPhone
 

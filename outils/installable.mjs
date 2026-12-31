@@ -28,15 +28,15 @@ change(`"Synchronisée avec ton compte Claude, sur tous tes appareils." : "Sur c
 change("/* ============ démarrage ============ */", `/* ============ version installée : sauvegarde et mises à jour ============ */
 A.sauvegarde = () => {
   document.querySelector("dialog.sauv")?.remove();
-  const d = document.createElement("dialog"), texte = JSON.stringify({ mille: 1, S }), f = new File([texte], "mille-" + new Date().toLocaleDateString("sv") + ".json", { type: "application/json" });
+  const d = document.createElement("dialog"), texte = JSON.stringify({ mille: 1, S: etatDe("en"), nl: etatDe("nl") }), f = new File([texte], "mille-" + new Date().toLocaleDateString("sv") + ".json", { type: "application/json" });
   let partage = false; try { partage = !!navigator.canShare?.({ files: [f] }); } catch { }
   d.className = "sauv"; d.innerHTML = \`<h2>Sauvegarde</h2><p class="mut sm">Garder ta progression :</p>\${partage ? '<button class="btn quiet" data-q="fichier">Enregistrer un fichier</button>' : ""}<button class="btn quiet" data-q="copie">Copier en texte</button><p class="mut sm" style="margin-top:20px">Récupérer une progression : choisis le fichier, ou colle le texte.</p><input type="file" accept=".json,.txt,application/json,text/plain" aria-label="Fichier de sauvegarde"><textarea aria-label="Texte de sauvegarde" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><button class="btn" data-q="rendre">Récupérer</button><button class="btn ghost" data-q="fermer">Fermer</button>\`;
   const z = d.querySelector("textarea");
   const rendreS = () => {
-    let o = null; try { o = JSON.parse(z.value.trim()); if (typeof o.json === "string") o = JSON.parse(o.json); o = o.S || o; } catch { }
+    let o = null, nl = null; try { o = JSON.parse(z.value.trim()); nl = o.nl || null; if (typeof o.json === "string") o = JSON.parse(o.json); o = o.S || o; } catch { }
     const objet = x => x && typeof x === "object" && !Array.isArray(x);
     if (!objet(o) || !objet(o.cards) || !objet(o.days)) return toast("Ce n'est pas une sauvegarde de Mille, ou elle est incomplète.");
-    S = L.fusionner(S, { ...L.vide(), ...o }); indexer(); sauver(); voix = null; choisirVoix(); d.close(); ui = { v: S.test ? "home" : "hello" }; rendre(); scrollTo(0, 0); toast("Progression récupérée : " + pl(Object.keys(S.cards).length, "mot"));
+    const n = rendreDe("en", o) + (nl ? rendreDe("nl", nl) : 0); voix = null; choisirVoix(); d.close(); ui = { v: S.test ? "home" : "hello" }; rendre(); scrollTo(0, 0); toast("Progression récupérée : " + pl(n, "mot"));
   };
   d.querySelector("input").onchange = async e => { const x = e.target.files[0]; if (x) { z.value = await x.text(); rendreS(); } };
   d.onclick = async e => {
@@ -52,13 +52,13 @@ A.sauvegarde = () => {
 /* ============ démarrage ============ */`);
 
 fs.mkdirSync(out, { recursive: true });
-const copies = ["logique.js", "terre.js", "bilans.js", "mots.json", "structures.json", "voyage.json", "terre.png"]; for (const f of copies) fs.copyFileSync(app(f), path.join(out, f));
+const copies = ["logique.js", "terre.js", "bilans.js", "mots.json", "structures.json", "voyage.json", "terre.png", "lignes.webp", "coeurs.webp", "lignes-nl.webp", "coeurs-nl.webp", "logique-en.js", "frappe.js", "pieges.js", "soin.js", "ordre.js", "logique-nl.js", "contenu-nl.js", "bilans-nl.js", "mots-nl.json", "structures-nl.json", "voyage-nl.json", "pays-bas.png"]; for (const f of copies) fs.copyFileSync(app(f), path.join(out, f));
 fs.writeFileSync(path.join(out, "index.html"), h);
 execFileSync("python3", ["-c", `
 from PIL import Image
 i=Image.open(${JSON.stringify(path.join(src, "logo/mille-noir-1024.png"))}).convert('RGB')
 for t in (180,192,512): i.resize((t,t),Image.LANCZOS).save(${JSON.stringify(out)}+'/icone-%d.png'%t)`]);
-fs.writeFileSync(path.join(out, "manifest.webmanifest"), JSON.stringify({ name: "Mille", short_name: "Mille", description: "Apprendre l'anglais", lang: "fr", start_url: "./", scope: "./", display: "standalone", orientation: "portrait", background_color: "#000000", theme_color: "#000000", icons: [192, 512].map(t => ({ src: `icone-${t}.png`, sizes: `${t}x${t}`, type: "image/png" })) }));
+fs.writeFileSync(path.join(out, "manifest.webmanifest"), JSON.stringify({ name: "Mille", short_name: "Mille", description: "Apprendre l'anglais et le néerlandais", lang: "fr", start_url: "./", scope: "./", display: "standalone", orientation: "portrait", background_color: "#000000", theme_color: "#000000", icons: [192, 512].map(t => ({ src: `icone-${t}.png`, sizes: `${t}x${t}`, type: "image/png" })) }));
 const F = ["index.html", ...copies, "icone-180.png", "icone-192.png", "icone-512.png", "manifest.webmanifest"], e = crypto.createHash("sha256"); for (const f of F) e.update(fs.readFileSync(path.join(out, f)));
 fs.writeFileSync(path.join(out, "sw.js"), `// Garde toute l'appli sur le téléphone. Une nouvelle version se télécharge en fond.
 const V = "mille-${e.digest("hex").slice(0, 10)}", F = ${JSON.stringify(["./", ...F.slice(1)])};

@@ -178,40 +178,139 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(max-height:660px){.lieu{visibility:hidden}}
 @media(max-height:700px){.sbar:has(.prog){min-height:62px}.stage{gap:16px;padding-block:12px}.blue::before{top:26px}.opt{min-height:52px;padding-block:11px}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
+
+@property --an{syntax:"<angle>";inherits:true;initial-value:310deg}
+:root{--n1:color-mix(in srgb,var(--teinte) 72%,#fff);--n2:color-mix(in srgb,var(--teinte) 88%,#000)}
+.arete{border:1.2px solid transparent;background:linear-gradient(#0c0a16f0,#07060ef2) padding-box,conic-gradient(from var(--an),var(--n1),color-mix(in srgb,var(--teinte) 38%,#0000) 14%,#ffffff1a 34%,#ffffff14 58%,color-mix(in srgb,var(--teinte) 60%,#0000) 78%,var(--n1)) border-box}
+.anneau{position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:conic-gradient(from 312deg,#ffffffe0,color-mix(in srgb,var(--n1) 70%,#0000) 12%,#ffffff24 32%,color-mix(in srgb,var(--n1) 85%,#0000) 52%,#ffffff1f 74%,#ffffffe0);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.tour{position:absolute;inset:0;border-radius:inherit;padding:1.7px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}.tour i{position:absolute;left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:radial-gradient(closest-side,#fffffff2,#ffffff9e 30%,#ffffff33 62%,transparent)}
+/* verre néon : toujours transparent, jamais plein ; la couleur est dans l'arête et la lueur */
+.dock .go{background:linear-gradient(#ffffff38,#ffffff0a 55%),color-mix(in srgb,var(--teinte) 34%,#0000);box-shadow:inset 0 0 22px color-mix(in srgb,var(--teinte) 62%,#0000),0 0 34px -4px color-mix(in srgb,var(--teinte) 80%,#0000),0 10px 26px #0008}
+#traits{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}#traits svg{position:absolute;left:0;width:100%;overflow:visible;stroke-width:initial}
+#plan{position:fixed;left:0;top:0;pointer-events:none;z-index:0}
+/* les lignes de lumière de Série, dans la couleur de l'exercice : deux masques, une seule teinte */
+#lignes{position:fixed;inset:auto 0 calc(var(--bot) + 92px);aspect-ratio:393/240;max-height:300px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .9s}#lignes i{position:absolute;inset:0;background:color-mix(in srgb,var(--teinte) 86%,#fff);-webkit-mask:url(lignes.webp) 50% 100%/cover no-repeat;mask:url(lignes.webp) 50% 100%/cover no-repeat}#lignes i+i{background:#fff;-webkit-mask-image:url(coeurs.webp);mask-image:url(coeurs.webp)}
+body:has(.ses) #lignes{opacity:.8}body:has(.horizon) #espace div{opacity:.42}body:has(.ses) #espace div{opacity:.55}
+/* l'arête de lumière : un anneau fin, vif à un endroit, presque éteint ailleurs */
+.ses :is(.opt,.tiles button,.say button)::before,.carte::before,.piege::before,.suite::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;background:conic-gradient(from var(--an),#fff,color-mix(in srgb,var(--teinte) 70%,#fff) 9%,color-mix(in srgb,var(--teinte) 55%,#0000) 24%,#ffffff1f 40%,#ffffff17 60%,color-mix(in srgb,var(--teinte) 80%,#fff) 84%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.carte,.piege,.suite{position:relative}.ses .opt,.ses .say button,.ses .tiles button{box-shadow:0 8px 24px #0005;background:linear-gradient(#0b0818a6,#0b081873)}
+.ses .opt:nth-child(2n){--an:140deg}.ses .opt:nth-child(3n){--an:210deg}.ses .tiles button:nth-child(2n){--an:120deg}.ses .slot button{background:linear-gradient(#ffffff38,#ffffff0a 55%),color-mix(in srgb,var(--teinte) 46%,#0000);box-shadow:0 0 24px -6px var(--teinte)}
+.ses .opt.ok{background:var(--juste);box-shadow:0 0 44px -8px #ffab3d}.ses .opt.no{background:var(--ko)}.ses .opt:is(.ok,.no,.pris)::before{display:none}.ses .opt.sel{box-shadow:inset 0 0 0 2.5px #fff,0 0 30px -4px var(--teinte)}
+/* le mot : un halo de la couleur de l'exercice */
+.ses .word,.ses .ex{text-shadow:0 0 46px color-mix(in srgb,var(--teinte) 85%,#0000)}.ses .ex u{border-color:color-mix(in srgb,var(--teinte) 55%,#fff);box-shadow:0 12px 18px -12px var(--teinte)}.ses .ex u.ok{border-color:var(--or)}
+/* l'horizon de la séance devient une ligne de lumière */
+.prog svg:not(.on) path:not(.sol){stroke:color-mix(in srgb,var(--teinte) 78%,#fff)}.prog .on{stroke-width:3;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--teinte) 70%,#fff)) drop-shadow(0 0 14px var(--teinte))}
+.outils1{display:flex}.outils1 .ico+.ico{margin-left:-6px}.sbar:has(.prog)>.outils1{line-height:normal}
+/* boutons : toujours du verre, la lumière est dans l'arête */
+.ses .btn:not(.quiet,.ghost),.fin .btn:not(.ghost){background:linear-gradient(#ffffff38,#ffffff0a 55%),color-mix(in srgb,var(--teinte) 42%,#0000);box-shadow:inset 0 0 22px color-mix(in srgb,var(--teinte) 60%,#0000),0 0 34px -4px color-mix(in srgb,var(--teinte) 85%,#0000),0 10px 26px #0007}
+.ses .inp{background:linear-gradient(#0b0818b3,#0b081880);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--teinte) 55%,#fff4)}.ses .inp:focus{box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--teinte) 45%,#fff),0 0 34px -6px var(--teinte)}
+.ses .ear{background:radial-gradient(closest-side,#0b0818 62%,color-mix(in srgb,var(--teinte) 34%,#0b0818));box-shadow:inset 0 0 0 1.6px color-mix(in srgb,var(--teinte) 50%,#fff),0 0 46px -4px var(--teinte)}
+.fb.ok{box-shadow:inset 0 1px 0 #ffffff6b,0 0 50px -10px #ffab3d}
+/* l'accueil */
+.escale{pointer-events:auto;display:block;width:100%;margin:auto 0 14px;border-radius:26px;padding:15px 18px 16px;text-align:left;opacity:calc(1 - var(--s)*2);--an:300deg}.escale p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:calc(15*var(--u));color:var(--mut)}.escale p+p{margin-top:5px}.escale b{color:#fff;font-weight:600}.escale p>:last-child{white-space:nowrap}.escale .pays1 b{font-size:calc(18*var(--u));color:var(--or)}
+body[data-lg=nl]{--or:#ff9a4d}
+.j30{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:9px}.j30 i{height:7px;border-radius:9px;background:linear-gradient(90deg,color-mix(in srgb,var(--or) 82%,#fff) var(--w),#c4d0e838 var(--w))}.jour1 p{display:flex;justify-content:space-between;gap:12px;font-size:calc(16*var(--u))}.jour1 p>:last-child{white-space:nowrap}.jour1 b{color:#fff}
+#app.ouvre .escale{animation:ligne .95s 1.75s var(--doux) backwards}
+@media(max-height:740px){.horizon .une h1{font-size:calc(46*var(--u))}.horizon .sous{margin-top:8px}.escale{padding:12px 18px 13px;margin-bottom:4px}}
+/* le choix de la langue : une bulle de verre qui glisse, grossit sous le doigt et agrandit le mot qu'elle recouvre */
+.langues{--x:0px;--w:100px;--gy:0px;--m:1;--g:0;position:relative;width:min(calc(212*var(--u)),58vw);padding:3px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.lg{display:flex;width:100%}.lg>*{flex:1;min-width:0;min-height:38px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:99px;font-size:min(15*var(--u),17px);font-weight:600;letter-spacing:-.02em;white-space:nowrap}.langues button{color:#b9bdc9;font-weight:600;touch-action:none}
+.langues>.lg:first-child{-webkit-mask:linear-gradient(#000 0 0) left/max(0px,var(--x)) 100% no-repeat,linear-gradient(#000 0 0) right/max(0px,calc(100% - var(--x) - var(--w))) 100% no-repeat;mask:linear-gradient(#000 0 0) left/max(0px,var(--x)) 100% no-repeat,linear-gradient(#000 0 0) right/max(0px,calc(100% - var(--x) - var(--w))) 100% no-repeat}
+.lbulle{position:absolute;left:3px;top:calc(3px - var(--gy));bottom:calc(3px - var(--gy));width:var(--w);transform:translateX(var(--x));border-radius:99px;pointer-events:none;background:linear-gradient(rgb(255 255 255/calc(.30 - var(--g)*.16)),rgb(255 255 255/calc(.10 - var(--g)*.06)) 60%),color-mix(in srgb,var(--teinte) calc(46% - var(--g)*26%),#0000);box-shadow:inset 0 1.2px 1px #ffffff9e,inset 0 0 0 .8px #ffffff40,0 calc(3px + var(--g)*9px) calc(16px + var(--g)*14px) -5px var(--teinte)}
+.lbulle::before,.lbulle::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--g)}.lbulle::before{background:radial-gradient(90% 70% at 50% 0,#ffffff57,transparent 70%),radial-gradient(80% 60% at 50% 112%,color-mix(in srgb,var(--teinte) 60%,#0000),transparent 75%)}
+.lbulle::after{padding:1.5px;background:conic-gradient(from 300deg,#fff,color-mix(in srgb,var(--teinte) 50%,#fff8) 20%,#ffffffd9 45%,color-mix(in srgb,var(--teinte) 60%,#fff6) 70%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.lloupe{position:absolute;inset:3px;pointer-events:none;color:#fff;clip-path:inset(calc(var(--gy)*-1) calc(100% - var(--x) - var(--w)) calc(var(--gy)*-1) var(--x) round 99px)}.lloupe .lg{transform-origin:calc(var(--x) + var(--w)/2) 50%;transform:scale(var(--m))}
+.accueil .bar .langues{margin-inline:auto}
+.horizon .sous{color:#f3f4f8;text-shadow:0 0 16px #0009,0 0 3px #0006}.w .m{color:#e2e5ec}.feat{color:#f6f7fb}
+/* le néerlandais : la ville au bord de l'eau remplace les courbes de lumière */
+body[data-lg=nl] #lignes i{-webkit-mask:url(lignes-nl.webp) 50% 100%/100% auto no-repeat;mask:url(lignes-nl.webp) 50% 100%/100% auto no-repeat}body[data-lg=nl] #lignes i+i{-webkit-mask-image:url(coeurs-nl.webp);mask-image:url(coeurs-nl.webp)}
+body[data-lg=nl]:has(.ses) #lignes{opacity:.62}body[data-lg=nl] .ses :is(.piege,.opt:not(.ok,.no,.pris,.sel),.say button,.tiles button){background:linear-gradient(#0a0c18e6,#070812eb)}body[data-lg=nl] .ses .slot button{background:linear-gradient(#ffffff30,#ffffff0a 55%),color-mix(in srgb,var(--teinte) 46%,#0a0c18)}body[data-lg=nl] .ses .inp{background:linear-gradient(#0a0c18e6,#070812eb)}
+/* le pays vu de près remplit l'écran : un voile sombre garde le texte lisible */
+body[data-lg=nl] :is(.fin,.accueil) .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#03060f00 30%,#03060fe6 47%,#03060ff2);opacity:0;transition:opacity .9s}body[data-lg=nl] :is(.fin.la,.accueil) .scene::after{opacity:1}
+/* l'écran qui part : une copie inerte, au-dessus, qui s'efface pendant que le nouveau se pose */
+.fantome{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none;contain:strict;will-change:transform,opacity}.fantome>*{margin-top:var(--haut,0px)}.fantome *,.fantome *::before,.fantome *::after{animation:none!important;transition:none!important}.fantome.pas .sbar{visibility:hidden}
+/* le menu du bas reste en place d'un onglet à l'autre ; seul le contenu change */
+#app.fondu .dock,#app.fondu .une .bar{animation:none!important}#app.fondu>main:not(.horizon){animation:fondu .5s .07s var(--doux) backwards}#app:is(.avance,.recule)>main:not(.horizon){animation-duration:.6s;animation-delay:.06s}
+/* retour à l'accueil : plus court qu'à l'ouverture, et sans flou, coûteux sur téléphone */
+#app:is(.fondu,.recule) :is(.une h1 span,.sous,.escale){animation:revient .6s calc(.05s + var(--k,0)*40ms) var(--doux) backwards}@keyframes revient{from{opacity:0;transform:translateY(18px)}}.escale{--k:3}#app.recule .dock,#app.recule .une .bar{animation:paraitre .35s ease-out backwards}
+/* jamais de déplacement sur l'accueil entier : le menu et le globe, fixes, le suivraient */
+.seg.glisse{position:relative}.seg.glisse .on{background:none;box-shadow:none;animation:none;color:#fff}.seg.glisse button{position:relative;transition:color .25s}.pastille{position:absolute;border-radius:99px;background:linear-gradient(#5a6075,#3d4256);box-shadow:inset 0 1px 0 #ffffff6b,inset 0 0 0 .7px #ffffff2e,0 8px 22px #0000003d}
+dialog.sauv[open]{animation:leve .5s var(--doux)}dialog.sauv[open]::backdrop{animation:paraitre .35s ease-out}
+/* ============ finitions, d'après l'audit visuel du 31/12/2026 (les numéros renvoient à ses constats) ============ */
+/* 2 : un mot ne se coupe jamais au milieu ; finitions.js réduit sa taille s'il dépasse */
+.word{overflow-wrap:normal;word-break:normal}
+/* 3, 7, 20 : sur un écran très bas, la correction suit les réponses au lieu de les couvrir */
+@media(max-height:480px){.foot{position:relative}#lignes{display:none}.horizon .scene{opacity:.45}.stage{justify-content:flex-start}}
+.serre.stage{gap:14px;padding-block:6px}.serre.stage>div>.ex{font-size:calc(19*var(--u))!important}.serre.stage .mut{margin-bottom:8px!important}
+/* 4, 10 : en néerlandais, un fond opaque sous chaque réponse, avec les bonnes couleurs par-dessus */
+body[data-lg=nl] .ses .stage .opt.no{background:linear-gradient(#ff5a4a61,#ff5a4a33),#0a0c18}body[data-lg=nl] .ses .stage .opt.sel{background:color-mix(in srgb,var(--teinte) 30%,#0a0c18)}body[data-lg=nl] .ses .stage .tiles.slot button{background:linear-gradient(#ffffff30,#ffffff0a 55%),color-mix(in srgb,var(--teinte) 52%,#0a0c18)}
+/* 12 : la ville s'efface quand un texte passe devant */
+body[data-lg=nl][data-devant]:has(.ses) #lignes{opacity:.16}
+/* 6, 33 : texte agrandi et petits téléphones */
+.trio b{font-size:min(calc(38*var(--u)),10.5vw)}.trio span{text-wrap:balance}.set{flex-wrap:wrap}.set span{flex:1 1 5em}.paires .opt{font-size:min(calc(16.5*var(--u)),4.7vw);overflow-wrap:normal}.mesures div{flex-wrap:wrap}.comp div{grid-template-columns:minmax(5.2em,auto) 1fr minmax(2.6em,auto)}.btn{text-wrap:balance;line-height:1.2}.duo .btn{font-size:min(calc(18*var(--u)),4.5vw)}
+/* 17 : le nombre de jours garde sa place à côté du choix de la langue */
+.langues{width:min(calc(212*var(--u)),52vw)}.lg>*{font-size:min(calc(15*var(--u)),3.85vw)}.une .bar{column-gap:8px}.serie{font-size:min(calc(16*var(--u)),4.4vw);gap:6px}
+/* 8 : retour à l'accueil, le menu est là tout de suite et rien n'est flou */
+#app#app.recule .dock,#app#app.recule .une .bar{animation:paraitre .3s ease-out backwards}#app#app:is(.fondu,.recule) :is(.une h1 span,.sous,.escale){animation:revient .55s calc(.04s + var(--k,0)*35ms) var(--doux) backwards}
+/* 14, 15, 16, 28, 29 */
+.blue:has(.mesures)::before{top:26px}.duo:has(>:only-child){grid-template-columns:1fr}.prog{-webkit-mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000);mask:linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000)}.prog .on{clip-path:inset(-70px calc(100% - var(--q)*100%) -70px -40px)}.sbar:has(.prog)>button.ico:first-of-type{margin-left:-10px}
+/* 18 : rien ne se lit entre les boutons du menu */
+.dock::before{background:linear-gradient(transparent,#03040ad9 42%,#03040a 78%)}.horizon .dock::before{opacity:min(1,calc(.5 + var(--s)*3))}
+/* 21 : pendant une question, le message court se pose sous l'arc, jamais sur une réponse */
+body:has(.ses) #toast{inset:calc(var(--top) + 92px) 16px auto}
+/* 22 : « Je t'écoute » : un anneau de lumière */
+@keyframes pouls{0%,100%{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--teinte) 60%,#fff),0 0 22px 0 var(--teinte)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--teinte) 55%,#ffffff40),0 0 44px 8px var(--teinte)}}
+/* 25, 26, 27 */
+.fantome .fb.no{background:#3a1713f2}@keyframes pop{from{transform:scale(.965)}}.fb~.btn{animation:paraitre .32s ease-out backwards}.w .more{animation-delay:.1s}
+/* 31 */
+.comp i{border-radius:4px 0 0 4px}
+/* 5 : fin de séance et première ouverture en néerlandais, le pays reste au-dessus du texte */
+@media(max-height:700px){.accueil h1{font-size:calc(36*var(--u))}}
+.sanscarte .scene .terre{visibility:hidden}
+
 </style>
 </head>
 <body>
+<div id="lignes" aria-hidden="true"><i></i><i></i></div>
 <div id="app"><div class="blue full"><div class="in col"><div class="logo">Mille</div></div></div></div>
 <div id="espace" class="vide" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" hidden></div>
-<script type="module">
-import * as L from "./logique.js";
+<script>function milleSecours(lent) { var a = document.getElementById("app"); if (window.milleVit || !a) return; a.innerHTML = '<div class="blue full"><div class="in col"><div class="logo">Mille</div><h1 style="margin:40px 0 16px">' + (lent === 1 ? "Encore un instant." : "Mille n\'arrive pas à s\'ouvrir.") + '</h1><p style="margin-bottom:24px">' + (lent === 1 ? "La connexion est lente, Mille se charge." : "Vérifie ta connexion.") + ' Ta progression est en sécurité sur ce téléphone.</p>' + (lent === 1 ? "" : '<button class="btn" onclick="location.reload()">Réessayer</button>') + '</div></div>'; } setTimeout(milleSecours, 9000, 1); setTimeout(milleSecours, 40000);</script>
+<script type="module" onerror="milleSecours()">
+import * as L_en from "./logique-en.js";
+import { entiere, soigner } from "./soin.js"; import { ordres } from "./ordre.js";
 import { creerTerre, doux, pose } from "./terre.js";
-import * as B from "./bilans.js";
+import * as B_en from "./bilans.js";
+const CLE = "mille.", CLE_LG = "mille.langue"; let LG = "en"; try { if (localStorage.getItem(CLE_LG) === "nl") LG = "nl"; } catch { }
+const cleDe = k => LG === "nl" && k.startsWith(CLE) ? CLE + "nl." + k.slice(CLE.length) : k, selon = (en, nl) => LG === "nl" ? nl : en;
+// le code du néerlandais se charge à part : s'il manque, l'anglais marche quand même
+const NL = {}; const chargerNl = async () => { if (!NL.L) { const [a, b, c] = await Promise.all([import("./logique-nl.js"), import("./contenu-nl.js"), import("./bilans-nl.js")]); NL.L = a; NL.C = b; NL.B = c; } };
+let replie = false; if (LG === "nl") try { await chargerNl(); } catch { LG = "en"; replie = true; }
+let L = selon(L_en, NL.L), B = selon(B_en, NL.B);
 
 /* ============ contenu du test et des faux amis ============ */
-const BANDES = [
+let BANDES = [
   "early:tôt brother:frère window:fenêtre summer:été dream:rêve health:santé truth:vérité enough:assez",
   "wedding:mariage honest:honnête quiet:silencieux kitchen:cuisine proof:preuve wheel:roue cheap:pas_cher steal:voler",
   "pocket:poche knife:couteau anger:colère nail:ongle,_clou stare:fixer_du_regard hunt:chasser thin:mince knee:genou",
   "borrow:emprunter shelter:abri tongue:langue lean:se_pencher weed:mauvaise_herbe scratch:gratter sweat:transpirer dawn:aube",
   "whisper:chuchoter beard:barbe soap:savon blanket:couverture swallow:avaler ankle:cheville wrist:poignet stain:tache"
 ].map(b => b.split(" ").map(x => x.split(":").map(y => y.replaceAll("_", " "))));
-const FAUX_MOTS = "skenter crubble mabber glorst prabe trunder dralling blenter snoil quaddle murgle ploover brindow hespin fosk".split(" ");
-const PHRASES = [
+let FAUX_MOTS = "skenter crubble mabber glorst prabe trunder dralling blenter snoil quaddle murgle ploover brindow hespin fosk".split(" ");
+let PHRASES = [
   ["She ___ in London.", "lives", "live", "living"], ["___ you like coffee?", "Do", "Are", "Does"],
   ["I ___ him yesterday.", "saw", "have seen", "see"], ["This car is ___ than mine.", "faster", "more fast", "fastest"],
   ["I've lived here ___ ten years.", "for", "since", "during"], ["If I had more money, I ___ travel.", "would", "will", "am"],
   ["She suggested ___ by train.", "going", "to go", "go"], ["I wish I ___ more time.", "had", "have", "would have"],
   ["Hardly ___ when it started to rain.", "had I arrived", "I had arrived", "I arrived"], ["By next June, I ___ here for ten years.", "will have worked", "will work", "am working"]
 ];
-const ECOUTE = [
+let ECOUTE = [
   ["The shop closes at half past six.", "Le magasin ferme à six heures et demie.", "Le magasin ouvre à six heures et demie.", "Le magasin ferme à cinq heures et demie."],
   ["I was going to call you, but my phone died.", "J'allais t'appeler, mais je n'avais plus de batterie.", "Je t'ai appelé, mais tu ne répondais pas.", "Je vais t'appeler dès que j'ai mon téléphone."],
   ["He should've told me earlier.", "Il aurait dû me le dire plus tôt.", "Il me l'a dit plus tôt.", "Il devrait me le dire bientôt."],
   ["She ended up turning down the offer.", "Elle a fini par refuser l'offre.", "Elle a fini par accepter l'offre.", "Elle a retrouvé l'offre qu'elle cherchait."]
 ];
-const AMIS = `actually|en fait|actuellement|currently
+let AMIS = `actually|en fait|actuellement|currently
 library|bibliothèque|librairie|bookstore
 eventually|finalement|éventuellement|possibly
 sensible|raisonnable|sensible|sensitive
@@ -241,28 +340,30 @@ to assist|aider|assister à|to attend
 bribe|pot-de-vin|bribe|snippet
 costume|déguisement|costume|suit`.split("\n").map(l => l.split("|"));
 // test oral : phrase française, modèle, idées à retrouver (formulations admises)
-const ORAL = [
-  ["J'habite à Paris avec ma sœur.", "I live in Paris with my sister.", ["i live|i am living", "with my sister"]],
-  ["Qu'est-ce que tu fais ce soir ?", "What are you doing tonight?", ["what", "you doing|you do", "tonight|this evening"]],
+let ORAL = [
+  ["J'habite à Paris avec ma sœur.", "I live in Paris with my sister.", ["i live|i am living", "with my sister|my sister and i", "in paris"]],
+  ["Qu'est-ce que tu fais ce soir ?", "What are you doing tonight?", ["what", "you doing|you going to do|you up to|your plans", "tonight|this evening"]],
   ["Je suis allé au cinéma hier soir.", "I went to the movies last night.", ["i went", "movie|cinema|theater", "last night|yesterday"]],
-  ["C'est plus cher que je ne pensais.", "It's more expensive than I thought.", ["more expensive", "than i"]],
-  ["Je travaille ici depuis trois ans.", "I've been working here for three years.", ["i have been working|i have worked", "for three years"]],
-  ["Si j'avais le temps, je voyagerais plus.", "If I had time, I would travel more.", ["if i had", "i would travel", "more"]],
-  ["Tu aurais dû me le dire plus tôt.", "You should have told me earlier.", ["should have told|should have said", "earlier|sooner|before"]],
-  ["J'ai fini par refuser leur offre.", "I ended up turning down their offer.", ["i ended up|i finally|i eventually", "turn|refus|declin|reject", "offer"]],
+  ["C'est plus cher que je ne pensais.", "It's more expensive than I thought.", ["more expensive|costs more|pricier", "than i|than expected|than what i"]],
+  ["Je travaille ici depuis trois ans.", "I've been working here for three years.", ["i have been working|i have worked", "for three years|here three years|for the last three years|for the past three years"]],
+  ["Si j'avais le temps, je voyagerais plus.", "If I had time, I would travel more.", ["if i had", "would travel more|would travel a lot more|would be traveling more"]],
+  ["Tu aurais dû me le dire plus tôt.", "You should have told me earlier.", ["should have told|should have said|should have let me know|ought to have told", "earlier|sooner|before"]],
+  ["J'ai fini par refuser leur offre.", "I ended up turning down their offer.", ["i ended up|i wound up|i finally|i eventually|in the end", "turning|turned|refus|declin|reject|saying no|said no", "offer"]],
   ["Quoi qu'il arrive, je tiendrai ma promesse.", "Whatever happens, I'll keep my promise.", ["whatever happens|no matter what", "keep my promise|keep my word"]],
   ["Plus j'y pense, moins j'ai envie d'y aller.", "The more I think about it, the less I want to go.", ["the more i think", "the less i"]]
 ];
-const SUJETS = [["Au café", "a friendly barista in a coffee shop; I am a customer"], ["Entretien d'embauche", "a recruiter interviewing me for a job"], ["En voyage", "a hotel receptionist helping me during a trip"], ["Entre amis", "a friend chatting about the weekend, movies and life"]];
+let SUJETS = [["Au café", "a friendly barista in a coffee shop; I am a customer"], ["Entretien d'embauche", "a recruiter interviewing me for a job"], ["En voyage", "a hotel receptionist helping me during a trip"], ["Entre amis", "a friend chatting about the weekend, movies and life"]];
 
+const CONTENU = { en: { BANDES, FAUX_MOTS, PHRASES, ECOUTE, AMIS, ORAL, SUJETS }, get nl() { return NL.C; } }, FICHIERS = { en: ["./mots.json", "./structures.json"], nl: ["./mots-nl.json", "./structures-nl.json"] };
+const poserContenu = () => { ({ BANDES, FAUX_MOTS, PHRASES, ECOUTE, AMIS, ORAL, SUJETS } = CONTENU[LG]); L = selon(L_en, NL.L); B = selon(B_en, NL.B); }; poserContenu();
 /* ============ outils ============ */
-const $ = s => document.querySelector(s), app = $("#app");
+const $ = s => { const e = document.querySelector(s); return e?.closest(".fantome") ? app.querySelector(s) : e; }, app = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const typo = s => esc(s).replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");   // espaces insécables du français
 const melange = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const k = Math.random() * (i + 1) | 0;[a[i], a[k]] = [a[k], a[i]]; } return a; };
 const pl = (n, s) => `${n} ${s}${n > 1 ? "s" : ""}`;
-const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } };
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(cleDe(k))) ?? d; } catch { return d; } };
+const ecrire = (k, v) => { try { localStorage.setItem(cleDe(k), JSON.stringify(v)); return true; } catch { } if (k === CLE + "v1") { try { for (const x of ["mille.hist", "mille.secours"]) localStorage.removeItem(cleDe(x)); localStorage.setItem(cleDe(k), JSON.stringify(v)); return true; } catch { ecrire.rate?.(); } } return false; };
 const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const I = {
   son: svg('<path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path d="M16 9a4.200 4.200 0 0 1 0 6M18.700 6.500a8 8 0 0 1 0 11"/>'),
@@ -278,7 +379,21 @@ const I = {
 function toast(t) { const e = $("#toast"); e.textContent = t; e.hidden = true; void e.offsetWidth; e.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => e.hidden = true, 4200); }
 
 /* ============ état et sauvegarde ============ */
-let S = { ...L.vide(), ...lire("mille.v1", {}) }, MOTS = [], PAR = {}, doc = null, distant = null, pret = false, minuteur;
+const etatNeuf = () => { const s = L.vide(); if (LG === "nl") s.set = { ...s.set, acc: "NL" }; return s; };
+// la copie de secours : si la progression est abîmée ou absente, l'appli repart de la dernière copie au lieu de s'ouvrir comme neuve
+const brutDe = k => { try { return localStorage.getItem(cleDe(k)); } catch { return null; } }, decote = b => { try { if (b) localStorage.setItem(cleDe("mille.abime"), b); } catch { } };
+function lireS() {
+  const brut = brutDe("mille.v1"), s = lire("mille.v1", null), c = lire("mille.secours", null), copie = entiere(c?.S) ? soigner(c.S, etatNeuf()).s : null;
+  if (entiere(s)) {
+    const { s: sain, perdus } = soigner(s, etatNeuf()); if (LG === "nl" && !["NL", "BE"].includes(sain.set.acc)) sain.set = { ...sain.set, acc: "NL" }; if (!perdus.length) return sain;
+    decote(brut); for (const p of perdus) { const [k, ...q] = p.split("."), w = q.join("."); if (w && copie?.[k]?.[w]) sain[k][w] = copie[k][w]; }
+    sauvee = "Une partie de ta progression était abîmée. Le reste est intact."; ecrire("mille.v1", sain); return sain;
+  }
+  if (!copie) { if (brut && brut !== "{}") { decote(brut); sauvee = "Ta progression était illisible. Je l'ai mise de côté sans l'effacer."; } return {}; }
+  decote(brut); sauvee = "Ta progression était abîmée. Je l'ai reprise de la dernière copie."; ecrire("mille.v1", copie); return copie;
+}
+let sauvee = ""; const secourir = () => { if (entiere(S) && Object.keys(S.cards).length) ecrire("mille.secours", { j: AUJ(), S }); };
+let S = { ...etatNeuf(), ...lireS() }, MOTS = [], PAR = {}, doc = null, distant = null, pret = false, minuteur;
 let ui = lire("mille.ui", null);
 if (!ui || Date.now() - ui.t > 2 * 36e5) ui = { v: "home" };
 const garderUI = () => { ui.t = Date.now(); ecrire("mille.ui", ui); };
@@ -286,8 +401,8 @@ const AUJ = () => L.jour();
 let BASE = [], GRAM = [];
 // PAR : mot, « ~mot~1 » (le même mot dans une autre phrase), « §id§0 » (phrase d'une structure)
 const indexer = () => {
-  MOTS = [...BASE, ...S.x]; PAR = {};
-  for (const m of MOTS) { PAR[m.w] = m; m.v?.forEach(([e, t], i) => PAR[`~${m.w}~${i + 1}`] = { ...m, e, t }); }
+  MOTS = [...BASE, ...S.x]; PAR = {}; L.definir?.(MOTS, GRAM);
+  for (const m of MOTS) { PAR[m.w] = m; m.v?.forEach(([e, t, x], i) => PAR[`~${m.w}~${i + 1}`] = { ...m, a: 0, b: 0, e, t, ...x }); }
   for (const g of GRAM) g.q.forEach((q, i) => PAR[`§${g.id}§${i}`] = { ...q, w: `§${g.id}§${i}`, p: "g", f: g.titre, id: g.id });
 };
 
@@ -296,20 +411,23 @@ async function envoyer() {
   clearTimeout(minuteur);
   if (!doc || !distant || !L.enAvance(S, distant)) return;
   const copie = JSON.stringify(S);
-  try { await doc.set({ json: copie, u: Date.now() }); distant = JSON.parse(copie); etat = "ok"; } catch { etat = "err"; }
+  const d = doc; try { await d.set({ json: copie, u: Date.now() }); if (d === doc) { distant = JSON.parse(copie); etat = "ok"; } } catch { if (d === doc) etat = "err"; }
 }
 addEventListener("visibilitychange", () => document.hidden && envoyer());
 let etat = "local";
+let fermerNuage = null;
 async function nuage() {
+  const lg = LG; fermerNuage?.(); fermerNuage = null; doc = null; distant = null; etat = "local";
   try {
     if (!window.claude?.use) return;
     const [u, db] = await Promise.all([claude.use("user"), claude.use("db")]);
     const id = u && db && await u.id();
-    if (!id) return;
-    doc = db.doc(`data/users/${id}/mille`);
-    await new Promise(fini => doc.onSnapshot(s => {
+    if (!id || lg !== LG) return;
+    doc = db.doc(`data/users/${id}/mille${lg === "nl" ? "-nl" : ""}`);
+    await new Promise(fini => fermerNuage = doc.onSnapshot(s => {
+      if (lg !== LG) return fini();
       if (s.metadata?.fromCache && !s.exists) return;           // pas encore la réponse du serveur
-      try { distant = s.exists ? { ...L.vide(), ...JSON.parse(s.data().json) } : L.vide(); } catch { return; }
+      try { distant = s.exists ? soigner(JSON.parse(s.data().json), etatNeuf()).s : etatNeuf(); } catch { return; }
       const avant = JSON.stringify(S);
       S = L.fusionner(S, distant); etat = "ok"; indexer(); ecrire("mille.v1", S);
       if (L.enAvance(S, distant)) sauver();
@@ -321,23 +439,23 @@ async function nuage() {
 
 /* ============ son ============ */
 const synth = window.speechSynthesis; let voix = null, claudeVoix = null, combo = 0;
-const PREF = { US: /Samantha|Ava|Allison|Aria|Jenny|Google US|Zoe|Joelle|Zira/, GB: /Daniel|Kate|Serena|Sonia|Google UK English F|Libby|Hazel/ };
+const PREF = { US: /Samantha|Ava|Allison|Aria|Jenny|Google US|Zoe|Joelle|Zira/, GB: /Daniel|Kate|Serena|Sonia|Google UK English F|Libby|Hazel/, NL: /Xander|Claire|Fenna|Colette|Maarten|Google/, BE: /Ellen|Dena|Arnaud/ };
 const GADGET = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Kathy|Ralph|Grand|Rocko|Shelley|Sandy|Reed|Eddy|Flo/;
 function choisirVoix() {
   try {
-    const v = (synth?.getVoices() || []).filter(x => /^en/i.test(x.lang) && !GADGET.test(x.name)), z = v.filter(x => x.lang.replace("_", "-").endsWith(S.set.acc));
+    const v = (synth?.getVoices() || []).filter(x => x.lang.toLowerCase().startsWith(LG) && !GADGET.test(x.name)), z = v.filter(x => x.lang.replace("_", "-").endsWith(S.set.acc));
     voix = z.find(x => PREF[S.set.acc].test(x.name)) || z.find(x => x.localService) || z[0] || v[0] || null;
   } catch { }
 }
 synth?.addEventListener?.("voiceschanged", choisirVoix);
 function dire(t, lent) {
-  if (Array.isArray(t)) { if (!voix && claudeVoix) t = t.join(" "); else { t.forEach((x, i) => i ? setTimeout(() => { if (dire.lot === t && S.set.son) { const u = new SpeechSynthesisUtterance(x); u.lang = voix?.lang || "en-US"; if (voix) u.voice = voix; u.rate = lent ? .6 : .92; synth?.speak(u); } }, 30 * i) : dire(x, lent)); dire.lot = t; return; } }
+  if (Array.isArray(t)) { if (!voix && claudeVoix) t = t.join(" "); else { t.forEach((x, i) => i ? setTimeout(() => { if (dire.lot === t && S.set.son) { const u = new SpeechSynthesisUtterance(x); u.lang = voix?.lang || LG + "-" + S.set.acc; if (voix) u.voice = voix; u.rate = lent ? .6 : .92; synth?.speak(u); } }, 30 * i) : dire(x, lent)); dire.lot = t; return; } }
   dire.lot = null;
   if (!S.set.son) return;
   if (!voix) choisirVoix();
-  if (!voix && claudeVoix) return void claudeVoix.speak(t, { language: "en", rate: lent ? .7 : 1 }).catch(() => { });
+  if (!voix && claudeVoix) return void claudeVoix.speak(t, { language: LG, rate: lent ? .7 : 1 }).catch(() => { });
   if (!synth) return;
-  try { synth.cancel(); const u = dire.u = new SpeechSynthesisUtterance(t); u.lang = voix?.lang || "en-" + S.set.acc; if (voix) u.voice = voix; u.rate = lent ? .6 : .92; synth.speak(u); } catch { }
+  try { synth.cancel(); const u = dire.u = new SpeechSynthesisUtterance(t); u.lang = voix?.lang || LG + "-" + S.set.acc; if (voix) u.voice = voix; u.rate = lent ? .6 : .92; synth.speak(u); } catch { }
 }
 // aucun effet sonore : seule la voix anglaise parle ; les réponses donnent juste une petite vibration (Android)
 function vibre(ok) { if (!S.set.son) return; try { navigator.vibrate?.(ok ? 12 : [20, 40, 20]); } catch { } }
@@ -358,9 +476,9 @@ function ecouter(direct, fini) {
     const bilan = c => { clearTimeout(h); off.forEach(f => f()); const tout = (t + p).trim(), non = /not_granted|unavailable/.test(c); if (non) { dictee = null; refus = !Reco; } clore(tout ? [tout] : [], tout ? null : non && refus ? "refus" : "vide"); };
     off.push(d.onPartial(e => { p = e.text; direct(t + p); if (p) arme(); }), d.onFinal(e => { t += e.text; p = ""; direct(t); arme(); }), d.onState(e => e.state === "idle" && bilan(e.reason)));
     oreille = { stop: () => d.stop() };
-    d.start({ language: "en-" + S.set.acc }).catch(e => bilan(e?.code));
+    d.start({ language: LG + "-" + S.set.acc }).catch(e => bilan(e?.code));
   } else if (Reco) {
-    const r = new Reco(); let l = []; r.lang = "en-" + S.set.acc; r.interimResults = true; r.maxAlternatives = 4;
+    const r = new Reco(); let l = []; r.lang = LG + "-" + S.set.acc; r.interimResults = true; r.maxAlternatives = 4;
     r.onresult = e => { const x = e.results[e.results.length - 1]; direct([...e.results].map(y => y[0].transcript).join(" ")); if (x.isFinal) l = [[...e.results].map(y => y[0].transcript).join(" "), ...[...x].map(a => a.transcript)]; };
     r.onerror = e => { if (/not-allowed|service|capture|language/.test(e.error)) { refus = true; clore([], "refus"); } };
     r.onend = () => clore(l, l.length ? null : "vide");
@@ -375,7 +493,11 @@ let terre = null, prise = null, elan = 0, saut = null;
 // mots appris ici, dans l'ordre où ils ont été appris : leur place sur le globe ne change jamais
 const appris = () => MOTS.filter(m => { const c = S.cards[m.w]; return L.apprise(c) && !c.k; }).sort((a, b) => (S.cards[a.w].a || 0) - (S.cards[b.w].a || 0) || a.r - b.r || (a.w < b.w ? -1 : 1));
 const parcelles = i => { const q = terre.parcelles / Math.max(MOTS.length, terre.parcelles), a = Math.floor(i * q); return Math.min(a, terre.parcelles - 1); };
-function escale(n) { const v = terre?.voy.pays || [], i = Math.max(0, n - 1), p = v.find(x => i < x.d + x.m) || v.at(-1); return p && { n: p.n, fait: Math.max(0, n - p.d), m: p.m }; }
+// la liste a plus de mots que la carte n'a de morceaux : le texte compte comme le globe, sinon il annonce un pays pas encore allumé
+function escale(n) {
+  const v = terre?.voy?.pays || []; if (!v.length) return; const N = MOTS.length, q = terre.parcelles / Math.max(N, terre.parcelles), rang = d => Math.ceil(d / q - 1e-9), i = Math.max(0, n - 1), p = v.find(x => i < rang(x.d + x.m)) || v.at(-1), a = rang(p.d);
+  return { n: p.n, fait: Math.max(0, n - a), m: (p === v.at(-1) && N > a ? N : rang(p.d + p.m)) - a };
+}
 function allumer(eclat = []) {
   const l = appris(), j = AUJ(), memoire = [], ordre = [];
   l.forEach((m, i) => { const q = parcelles(i); memoire[q] = L.rappel(S.cards[m.w], j) ** 2; const k = eclat.indexOf(m.w); if (k >= 0) ordre[q] = k + 1; });
@@ -387,7 +509,7 @@ function entre(a, b, k) { const c = terre.cam, dl = ((b.lon - a.lon + 540) % 360
 const melSoleil = (a, b, k) => a.map((x, i) => x + (b[i] - x) * k);
 // R : rayon voulu en pixels ; le globe déborde toujours de l'écran
 function cadrer(lieu, R, x, y, d = 2) { const w = terre.cv.parentNode.clientWidth; return { lon: lieu.lon, lat: lieu.lat, d, inc: 0, x, y, r: R * Math.sqrt((1 + d) ** 2 - 1) / w }; }
-const foyer = () => { const n = appris().length; return n ? terre.centre([parcelles(n - 1)]) : { lon: -.1, lat: 51.5 }; };
+const foyer = () => { const n = appris().length; return n ? terre.centre([parcelles(n - 1)]) : selon({ lon: -.1, lat: 51.5 }, { lon: 4.9, lat: 52.37 }); };
 function plan(v) {
   const h = terre.cv.parentNode, w = h.clientWidth, H = h.clientHeight, f = foyer(), large = w > 859;
   if (v === "home") return { lon: f.lon - 9, lat: f.lat - 4, d: .62, inc: 30, x: large ? .14 : 0, y: .12 + Math.max(0, 720 - H) / 1100, r: 1.25 * Math.min(w, H * .6) / w };
@@ -398,10 +520,10 @@ function plan(v) {
 function tourner(dt) { terre.repos = !prise && Math.abs(elan) < 2; if (prise) return; terre.cam.lon += (elan + .9) * dt; elan *= Math.max(0, 1 - 2.6 * dt); }
 const SCENES = {
   home() {
-    allumer(); const b = plan("home"), jour = AUJ(), long = !calme.matches && lire("mille.ouv", 0) !== jour; ecrire("mille.ouv", jour);
+    allumer(); const b = plan("home"), jour = AUJ(), long = !calme.matches && vueAvant !== "langue" && lire("mille.ouv", 0) !== jour; ecrire("mille.ouv", jour);
     if (calme.matches) return entre(b, b, 1);
     // ouverture : au ras de l'horizon, côté nuit ; la caméra recule et la lumière balaie le globe
-    const retour = vueAvant === "nl", a = long ? { ...b, d: .16, inc: 66, lat: b.lat + 14, y: .1 } : retour ? { ...terre.cam } : { ...b, d: b.d * 1.1 }, nuit = [.75, .1, -.7], T = long ? 2.4 : retour ? 1.7 : .9;
+    const retour = vueAvant === "langue", a = long ? { ...b, d: selon(.16, .045), inc: 66, lat: b.lat + selon(14, 2.4), y: .1 } : retour ? { ...terre.cam } : { ...b, d: b.d * 1.1 }, nuit = [.75, .1, -.7], T = long ? 2.4 : retour ? 1.7 : .9;
     if (long) app.classList.add("ouvre");
     filmer((t, dt) => { const k = pose(t / T); if (t < T) { entre(a, b, long || retour ? doux(t / T) : k); terre.soleil = long ? melSoleil(nuit, SOLEIL, doux((t - .3) / (T - .3))) : SOLEIL; } else { terre.soleil = SOLEIL; tourner(dt); } });
   },
@@ -421,7 +543,7 @@ const SCENES = {
     if (fini) return soleilLevant(b, lieu, la);
     // plongée sur la région, un mot après l'autre, puis le recul qui montre ce qui a grandi
     const pas = Math.min(.3, 2.4 / eclat.length), T0 = 2.15, Tn = T0 + eclat.length * pas + .55, R = 1.5, h = terre.cv.parentNode, W = Math.min(h.clientWidth, 560) / h.clientWidth;
-    const p = { lon: lieu.lon, lat: lieu.lat, d: vise < 90 ? .2 : .42, inc: 38, x: 0, y: .1, r: 1.25 * W }, a = { ...b, y: 0 }; terre.pas = pas; let dits = 0;
+    const p = { lon: lieu.lon, lat: lieu.lat, d: selon(vise < 90 ? .2 : .42, .055), inc: 38, x: 0, y: .1, r: 1.25 * W }, a = { ...b, y: 0 }; terre.pas = pas; let dits = 0;
     const image = t => {
       if (t < Tn) entre(a, p, doux((t - .25) / 1.35)); else entre(p, b, doux((t - Tn) / R));
       terre.sombre = .72 * doux(t / .4) * (1 - doux((t - Tn) / R)); terre.flou = (1.5 - 1.1 * doux((t - .9) / 1)) * doux((t - .2) / .5) * (1 - doux((t - Tn) / .9)); terre.temps = t - T0; terre.soleil = SOLEIL;
@@ -434,7 +556,7 @@ const SCENES = {
 };
 // journée complète : ses mots brillent côté nuit, puis le soleil passe l'horizon
 function soleilLevant(b, lieu, la) {
-  const a = { lon: lieu.lon - 7, lat: lieu.lat - 5, d: .34, inc: 56, x: 0, y: .12, r: b.r * .8 }, m = { ...a, lon: lieu.lon + 2, lat: lieu.lat }, nuit = [.05, .5, -.87], aube = [.22, 1, .0]; let passe = 0;
+  const a = { lon: lieu.lon - selon(7, 1), lat: lieu.lat - selon(5, .8), d: selon(.34, .09), inc: 56, x: 0, y: .12, r: b.r * .8 }, m = { ...a, lon: lieu.lon + selon(2, .3), lat: lieu.lat }, nuit = [.05, .5, -.87], aube = [.22, 1, .0]; let passe = 0;
   filmer((t, dt) => { t += passe; if (t < 3.4) entre(a, m, t / 3.4 * .55 + doux(t / 3.4) * .45); else if (t < 5.4) entre(m, b, doux((t - 3.4) / 2)); else tourner(dt);
     terre.sombre = 1 - doux(t / .9); terre.soleil = t < 3.4 ? melSoleil(nuit, aube, doux((t - .7) / 2.6)) : melSoleil(aube, SOLEIL, doux((t - 3.4) / 1.8)); if (t > 4.3) la(); });
   app.querySelector(".fin").onclick = e => { if (!passe && !e.target.closest(".btn")) passe = 3.6; };
@@ -442,7 +564,7 @@ function soleilLevant(b, lieu, la) {
 // le mot s'écrit, puis rejoint son morceau de pays
 function ecrireMot(w, q, k) {
   const h = $(".fin"); if (!h) return; const e = document.createElement("span"), p = terre.projeter(q), W = h.clientWidth, H = terre.cv.clientHeight; e.className = "vol"; e.textContent = w; h.append(e);
-  const L0 = e.offsetWidth, x = (W - L0) / 2, y = H * .13 + k % 5 * 40, fin = `translate(${p.x - L0 / 2}px,${p.y - 20}px) scale(.12)`, ici = `translate(${x}px,${y}px)`;
+  const L0 = e.offsetWidth, x = (W - L0) / 2, y = H * .13 + (4 - k % 5) * 40, fin = `translate(${p.x - L0 / 2}px,${p.y - 20}px) scale(.12)`, ici = `translate(${x}px,${y}px)`;
   e.animate([{ opacity: 0, transform: `translate(${x}px,${y + 14}px)`, filter: "blur(6px)" }, { opacity: 1, transform: ici, filter: "blur(0)", offset: .3, easing: "linear" }, { opacity: 1, transform: ici, filter: "blur(0)", offset: .52, easing: "cubic-bezier(.6,0,.85,.4)" }, { opacity: .2, transform: fin, filter: "blur(0)" }], { duration: 960, easing: "ease-out", fill: "both" }).onfinish = () => e.remove();
 }
 function poserTerre(neuf) {
@@ -450,11 +572,14 @@ function poserTerre(neuf) {
   h.append(terre.cv); terre.taille(); suivi.observe(h);
   if (neuf || !terre.image) { terre.sombre = terre.flou = 0; terre.temps = 99; elan = 0; SCENES[ui.v]?.(); } else if (ui.v === "home") allumer();
   h.onpointerdown = e => { prise = { x: e.clientX, d: 0, t: e.timeStamp }; try { h.setPointerCapture(e.pointerId); } catch { } };
-  h.onpointermove = e => { if (!prise) return; const dx = e.clientX - prise.x, g = dx * 57 / (terre.cam.r * h.clientWidth / Math.sqrt((1 + terre.cam.d) ** 2 - 1)); terre.cam.lon -= g; elan = elan * .5 - .5 * g / Math.max(.008, (e.timeStamp - prise.t) / 1000); prise.x = e.clientX; prise.t = e.timeStamp; prise.d += Math.abs(dx); if (prise.d > 7) h._glisse = Date.now(); };
+  h.onpointermove = e => { if (!prise) return; const dx = e.clientX - prise.x, g = dx * 57 / (terre.cam.r * h.clientWidth / selon(Math.sqrt((1 + terre.cam.d) ** 2 - 1), terre.cam.d * 1.7)); terre.cam.lon -= g; elan = elan * .5 - .5 * g / Math.max(.008, (e.timeStamp - prise.t) / 1000); prise.x = e.clientX; prise.t = e.timeStamp; prise.d += Math.abs(dx); if (prise.d > 7) h._glisse = Date.now(); };
   h.onpointerup = h.onpointercancel = () => { prise = null; elan = Math.max(-140, Math.min(140, elan)); };
 }
-const suivi = new ResizeObserver(() => { if (!terre?.cv.isConnected) return; const w = terre.cv.parentNode.clientWidth, avant = suivi.w; terre.taille(); if (avant && avant !== w && ui.v === "home") entre(plan("home"), plan("home"), 1); suivi.w = w; });
-creerTerre().then(t => { terre = t || false; if (pret) poserTerre(1); const e = $(".lieu"); if (e && t) e.innerHTML = lieuActuel(); }, () => { terre = false; $(".fin")?.classList.add("la"); });
+const suivi = new ResizeObserver(() => { if (!terre?.cv?.isConnected) return; const w = terre.cv.parentNode.clientWidth, avant = suivi.w; terre.taille(); if (avant && avant !== w && ui.v === "home") entre(plan("home"), plan("home"), 1); suivi.w = w; });
+let refait = 0; function surveillerTerre(t) { t?.cv.addEventListener("webglcontextlost", e => { e.preventDefault(); t.mort = true; if (terre === t && refait++ < 6) refaireTerre(); }, { once: true }); }
+async function refaireTerre() { if (document.hidden) return addEventListener("visibilitychange", refaireTerre, { once: true }); await new Promise(o => setTimeout(o, 250)); let n = null; try { n = await creerTerre(); if (n && LG === "nl") { await n.preparer(...PAYS); n.montrer("nl", true); } } catch { } if (!n) return; surveillerTerre(n); terre?.cv?.remove(); terre = n; if (pret) poserTerre(1); }
+const PAYS = ["nl", "voyage-nl.json", "pays-bas.png"];
+creerTerre().then(async t => { if (t && LG === "nl") try { await t.preparer(...PAYS); t.montrer("nl", true); } catch { } surveillerTerre(t); return t; }).then(t => { terre = t || false; if (pret) poserTerre(1); const e = $(".lieu"); if (e && t) e.innerHTML = lieuActuel(); }, () => { terre = false; $(".fin")?.classList.add("la"); });
 
 /* ============ écrans ============ */
 const VUES = {};
@@ -565,13 +690,13 @@ const lien = x => `data-a="${x.a}"${x.v ? ` data-v="${x.v}"` : ""}`;
 function maintenant(p, fait) {
   if (!p) return ["C'est fait<br>pour aujourd'hui.", S.rec ? `Il reste le défi. Ton record : ${pl(S.rec, "mot")}.` : "Il reste le défi, pour le plaisir.", DEFI.t];
   const nv = Math.min(L.resteNouveaux(S), L.choisirNouveaux(S, MOTS, 10).length), du = L.dues(S).filter(w => PAR[w]).length, avant = Math.max(...Object.keys(S.days).map(Number).filter(d => S.days[d].n)), va = fait || jourM().mots ? "Continuer" : "Commencer";
-  if (avant < AUJ() - 3) return ["Content de<br>te revoir.", `On reprend en douceur, ${p.min} minutes. Rien n'est perdu.`, "Reprendre"];
-  if (p.a === "seance") return [nv ? fait ? `Encore<br>${pl(nv, "mot")}.` : `${pl(nv, "mot")}<br>aujourd'hui.` : `${pl(L.revisions(du), "mot")}<br>à revoir.`, `${p.min} minutes. Tu en connais environ <b>${connus()}</b>.`, va];
+  if (avant > 0 && avant < AUJ() - 3) return ["Content de<br>te revoir.", `On reprend en douceur, ${p.min} minutes. Rien n'est perdu.`, "Reprendre"];
+  if (p.a === "seance") return [nv ? fait ? `Encore<br>${pl(nv, "mot")}.` : `${pl(nv, "mot")}<br>aujourd'hui.` : `${pl(L.revisions(du), "mot")}<br>à revoir.`, `${p.min} minutes. ${connus() ? `Tu en connais environ <b>${connus()}</b>.` : "C'est ton premier jour."}`, va];
   const [t, b] = { bilan: [bilans().length ? "Ton point<br>du mois." : "Ton point<br>de départ.", "Mesurer"], atelier: ["Rejoue<br>tes mots.", "Rejouer"], gram: ["Construis<br>des phrases.", "Construire"], hist: ["Ton histoire<br>du jour.", "Écouter"], aller: ["Parle avec<br>Claude.", "Discuter"] }[p.a];
   return [t, `${p.min} minutes. ${p.a === "atelier" ? "Avec d'autres phrases" : esc(p.a === "gram" ? p.t : p.s)}.`, b];
 }
 /* ---------- les langues : l'anglais, et le néerlandais en construction ---------- */
-const langues = () => `<nav class="langues" aria-label="Langue">${[["home", "Anglais"], ["nl", "Néerlandais"]].map(([v, t]) => `<button data-a="aller" data-v="${v}" class="${ui.v === v ? "on" : ""}" ${ui.v === v ? 'aria-current="page"' : ""}>${t}</button>`).join("")}</nav>`;
+let langues = () => `<nav class="langues" aria-label="Langue">${[["home", "Anglais"], ["nl", "Néerlandais"]].map(([v, t]) => `<button data-a="aller" data-v="${v}" class="${ui.v === v ? "on" : ""}" ${ui.v === v ? 'aria-current="page"' : ""}>${t}</button>`).join("")}</nav>`;
 VUES.nl = () => `<main class="horizon nl"><div class="scene"></div><span class="repere" aria-hidden="true"><i></i>Pays-Bas</span><section class="une in"><div class="bar"><span class="serie"></span>${langues()}<button class="ico" data-a="aller" data-v="reg" aria-label="Réglages">${I.reg}</button></div><h1><span>Néerlandais.</span><span>Bientôt.</span></h1><p class="sous">En construction. Ton anglais, lui, ne bouge pas.</p></section><nav class="dock seul" aria-label="Navigation"><button class="go" data-a="aller" data-v="home">Continuer l'anglais</button></nav></main>`;
 VUES.home = () => {
   if (!S.test) return VUES.hello();
@@ -597,8 +722,8 @@ addEventListener("scroll", () => { const h = $(".horizon"); h?.style.setProperty
 let plonge = 0;
 function plonger(suite) {
   const h = $(".horizon"); if (plonge) return; if (!terre || calme.matches || scrollY > innerHeight * .5) return suite();
-  plonge = 1; h.classList.add("part"); const a = { ...terre.cam }, b = { ...foyer(), d: .13, inc: 22, x: 0, y: .04, r: a.r };
-  filmer(t => { entre(a, b, doux(t / 1.5)); terre.soleil = SOLEIL; }); setTimeout(() => { plonge = 0; suite(); }, 900);
+  plonge = 1; h.classList.add("part"); const a = { ...terre.cam }, b = { ...foyer(), d: selon(.13, .035), inc: 22, x: 0, y: .04, r: a.r };
+  filmer(t => { entre(a, b, doux(t / 1.5)); terre.soleil = SOLEIL; }); setTimeout(() => { plonge = 0; suite(); }, 740);
 }
 
 const rangs = l => `<div class="carte">${l.map(([a, i, t, d]) => `<button class="row" data-a="${a}">${I[i]}<span><b>${t}</b><small>${d}</small></span>${I.va}</button>`).join("")}</div>`;
@@ -609,7 +734,7 @@ VUES.ent = () => {
   <h2 class="grp">Jouer</h2>${rangs([["eclair", "feu", "Défi 60 secondes", S.rec ? `Ton record : ${pl(S.rec, "mot")}` : "Le plus de mots possible en une minute"], ["atelier", "ami", "Rejouer mes mots", "Autres phrases, conjugaison, paires"]])}
   <h2 class="grp">Construire des phrases</h2>${rangs([["struct", "phr", "Grammaire", `${pl(vus, "structure")} sur ${GRAM.length}`], ["phrases", "phr", "Phrases en désordre", "Reconstruis la phrase, mot après mot"]])}
   <h2 class="grp">Parler et écouter</h2>${rangs([["oral", "mic", "Parler", "Traduis des phrases à voix haute"], ["parler", "mic", "Lecture à voix haute", "Lis une phrase, vérifie ta prononciation"], ["dictee", "son", "Dictée", "Écoute et écris les mots qui manquent"], ["testoral", "ent", "Test oral", S.oral ? `Ton niveau à l'oral : ${S.oral.niv}` : "10 phrases pour connaître ton niveau"]])}
-  <h2 class="grp">Éviter les pièges</h2>${rangs([["amis", "ami", "Faux amis", "Les pièges entre le français et l'anglais"], ["tri", "tri", "Tri rapide", "Vérifie les mots que tu es censé connaître"]])}</main>${dock()}`;
+  <h2 class="grp">Éviter les pièges</h2>${rangs([["amis", "ami", "Faux amis", `Les pièges entre le français et ${selon("l'anglais", "le néerlandais")}`], ["tri", "tri", "Tri rapide", "Vérifie les mots que tu es censé connaître"]])}</main>${dock()}`;
 };
 VUES.struct = () => `<main class="in col" style="padding-bottom:calc(40px + var(--bot))"><div class="head"><button class="ico" data-a="aller" data-v="ent" aria-label="Retour" style="margin-left:-12px">${I.ret}</button><h1>Grammaire</h1></div><p class="mut" style="margin-bottom:8px">Une structure nouvelle par jour suffit. Les anciennes reviennent toutes seules.</p>${GRAM.map(g => { const c = S.g[g.id]; return `<button class="mis ${c ? "fait" : g === gramNeuve() ? "ici" : ""}" data-a="gram" data-v="${g.id}"><i>${c ? I.ok : g.niv}</i><span><b>${esc(g.titre)}</b><small>${c ? c.u <= AUJ() ? "À revoir aujourd'hui" : quand(c) : "7 phrases"}</small></span></button>`; }).join("")}</main>`;
 
@@ -619,9 +744,12 @@ const boutonsSon = t => `<div class="say"><button data-a="dire" data-t="${esc(t)
 
 function lancer(etapes, mode) { if (!etapes.length) return toast("Rien à travailler ici pour l'instant."); combo = 0; Object.assign(ui, { revoir: 0, file: etapes, i: 0, mode, or: null, auto: 0, ok: 0, ko: 0, neufs: [], touches: [], rep: null }); aller("ses"); jouer(); }
 // un piège avec une majuscule se verrait tout de suite
+const memes = m => (m.a || []).map(x => L.norme(x)), memeSens = (x, m) => memes(m).includes(L.norme(x)), SENS = {}, sens = f => SENS[f] ||= f.replace(/\([^)]*\)/g, "").split(/[,;\/]/).map(x => x.trim().toLowerCase()).filter(Boolean), partage = (a, b) => { const l = sens(b.f); return sens(a.f).some(x => l.includes(x)); };
+function corriger2(v, m) { const r = L.corriger(v, m); return r.note < 3 && memeSens(v, m) ? { note: 2, quoi: "aussi" } : r; }
+function entendre2(l, m) { let r = L.entendre(l, m); for (const a of m.a || []) if (!r.ok) { const x = L.entendre(l, { ...m, w: a, e: m.e.replace(/\*[^*]*\*/, `*${a}*`) }); if (x.ok) r = x; } for (const e of m.b || []) if (!r.ok) { const x = L.entendre(l, { ...m, e: e.replace(L.cible(m), `*${L.cible(m)}*`) }); if (x.ok) r = x; } return r; }
 const casse = (x, modele) => /^I\b/.test(x) ? x : (/^[A-Z]/.test(modele) && !/^I\b/.test(modele) ? x[0].toUpperCase() : x[0].toLowerCase()) + x.slice(1);
-const distracteurs = (m, n) => { const c = L.cible(m); return melange(MOTS.filter(o => o.p === m.p && o.w !== m.w && o.f !== m.f && Math.abs(o.r - m.r) < 1500 && L.cible(o).endsWith("s") === c.endsWith("s"))).concat(melange(MOTS.filter(o => o.w !== m.w))).slice(0, n).map(x => casse(L.cible(x), L.cible(m))); };
-const tuiles = m => { const t = L.phrase(m).split(" ").map((x, i) => { x = x.replace(/^["]|[.,!?"]+$/g, ""); return i || /^(I|I'.*|France|English|Monday|Sunday|Friday|Paul|Anna|Sam's|Marie's)$/.test(x) ? x : x[0].toLowerCase() + x.slice(1); }); return melange([...t, ...melange((m.o ? m.o.join(" ").split(" ") : distracteurs(m, 6).map(x => casse(x, "a"))).filter(x => !x.includes(" ") && !t.includes(x))).slice(0, 2)]); };
+const distracteurs = (m, n) => { const c = L.cible(m); return melange(MOTS.filter(o => o.p === m.p && (LG !== "nl" || m.p !== "n" || o.w.slice(0, 3) === m.w.slice(0, 3)) && o.w !== m.w && !partage(o, m) && !memeSens(L.cible(o), m) && Math.abs(o.r - m.r) < 1500 && L.cible(o).endsWith("s") === c.endsWith("s"))).concat(melange(MOTS.filter(o => o.w !== m.w && !partage(o, m) && !memeSens(L.cible(o), m)))).slice(0, n + 4).map(x => casse(L.cible(x), L.cible(m))).filter((x, i, l) => l.indexOf(x) === i).slice(0, n); };
+const tuiles = m => { const t = L.phrase(m).split(" ").map((x, i) => { x = x.replace(/^["]|[.,!?"]+$/g, ""); return i || LG === "nl" || /^(I|I'.*|France|English|Monday|Sunday|Friday|Paul|Anna|Sam's|Marie's)$/.test(x) ? x : x[0].toLowerCase() + x.slice(1); }); return melange([...t, ...melange((m.o ? m.o.join(" ").split(" ") : distracteurs(m, 6).map(x => casse(x, "a"))).filter(x => !x.includes(" ") && !t.includes(x))).slice(0, 2)]); };
 function etape(k, w, plus) { const m = PAR[w], e = { k, w, ...plus }; if (k === "pick") e.o = melange([L.cible(m), ...(m.o || distracteurs(m, 3))]); if (k === "build") e.o = tuiles(m); return e; }
 
 // 0 : tout à l'écrit, 1 : moitié-moitié, 2 : tout à l'oral
@@ -648,13 +776,13 @@ function duJour() {
   const j = AUJ(), l = Object.entries(S.cards).filter(([w, c]) => PAR[w] && !c.q && !c.k).sort((a, b) => (b[1].a === j) - (a[1].a === j) || b[1].a - a[1].a || b[1].t - a[1].t), n = l.filter(x => x[1].a === j).length;
   return l.slice(0, Math.min(10, Math.max(8, n))).map(x => x[0]);
 }
-const paires = l => ({ k: "paires", l, d: melange(l.keys()) });
-const FORMES = { passe: "Au passé, comme avec « hier »", s: "Avec he ou she, au présent", ing: "En train de : la forme en -ing", pp: "Avec have : j'ai déjà…" };
+const paires = l0 => { const l = l0.filter((w, i) => !l0.slice(0, i).some(x => partage(PAR[x], PAR[w]))); return { k: "paires", l, d: melange(l.keys()) }; };
+const FORMES_NL = { passe: "Au passé, avec ik ou hij", s: "Avec hij ou zij, au présent", pp: "Avec ik heb ou ik ben : déjà fait", ik: "Avec ik, au présent" }, FORMES_EN = { passe: "Au passé, comme avec « hier »", s: "Avec he ou she, au présent", ing: "En train de : la forme en -ing", pp: "Avec have : j'ai déjà…" };
 function atelier() {
   const l = duJour(); if (l.length < 3) return toast("Apprends d'abord quelques mots, puis reviens ici.");
   const tour = (jourM().atelier || 0) + AUJ(), verbes = melange(l.filter(w => L.conjugable(PAR[w])));
   verbes.push(...melange(MOTS.filter(m => L.conjugable(m) && !l.includes(m.w) && (L.suppose(S, m) || L.apprise(S.cards[m.w])))).slice(0, 4).map(m => m.w));   // peu de verbes aujourd'hui : on complète avec des verbes connus
-  const f = verbes.slice(0, 4).map((w, i) => { const q = Object.keys(FORMES)[(tour + i) % 4], x = L.questionForme(w, q); return { k: "forme", w, q, bon: x.bon, o: melange(x.o) }; });
+  const f = verbes.slice(0, 4).map((w, i) => { const q = Object.keys(selon(FORMES_EN, FORMES_NL))[(tour + i) % 4], x = L.questionForme(w, q, S.set.acc); return { k: "forme", w, q, bon: x.bon, o: melange(x.o) }; });
   const ph = melange(l).map((w, i) => { const n = PAR[w].v?.length || 0, cle = n ? `~${w}~${1 + (tour + i) % n}` : w, k = ["pick", "build", "type", "ecoute"][i % 4]; return produire(k === "build" && L.phrase(PAR[cle]).split(" ").length < 4 ? "pick" : k, cle, { c: w }); });
   lancer([paires(l.slice(0, 5)), ...ph.slice(0, 3), ...f.slice(0, 2), ...ph.slice(3, 7), ...f.slice(2), ...ph.slice(7), ...(l.length > 7 ? [paires(l.slice(5))] : [])], "atelier");
 }
@@ -675,7 +803,7 @@ function finirGram() {
   if (ui.gid && ok + ko && (!c.s || c.u <= AUJ())) S.g[ui.gid] = L.noter(c, pc >= .85 ? 3 : pc >= .6 ? 2 : 1);
 }
 
-const TITRES = { pick: "Choisis le mot qui manque", type: "Écris le mot qui manque", ecoute: "Écoute et écris le mot qui manque", build: "Traduis cette phrase", oral: "Dis-le en anglais, à voix haute" };
+const TITRES = { pick: "Choisis le mot qui manque", type: "Écris le mot qui manque", ecoute: "Écoute et écris le mot qui manque", build: "Traduis cette phrase", get oral() { return `Dis-le en ${selon("anglais", "néerlandais")}, à voix haute`; } };
 VUES.ses = () => {
   const e = ui.file?.[ui.i]; if (!e) return VUES.home();
   const m = PAR[e.w], r = ui.rep, muet = (e.k === "ecoute" || e.son) && !S.set.son, son1 = (e.k === "ecoute" || e.son) && !muet; let c = "";
@@ -685,7 +813,7 @@ VUES.ses = () => {
     const g = GRAM.find(x => x.id === e.id);
     c = `<p class="ask">Construire des phrases</p><h1 style="font-size:calc(34*var(--u))">${esc(g.titre)}</h1><p>${typo(g.regle)}</p><div>${g.q.slice(0, 3).map(x => `<p class="ex" style="font-size:calc(21*var(--u));margin-bottom:2px">${trous(x)}</p><p class="mut" style="margin-bottom:12px">${esc(x.t)}</p>`).join("")}</div><div class="piege"><b>Le piège</b>${typo(g.piege)}</div>`;
   }
-  else if (e.k === "forme") c = `<h1 class="ask">${FORMES[e.q]}</h1><div><div class="word">${esc(m.w)}</div><p class="fr" style="margin-top:8px">${esc(m.f)}</p></div><div class="opts">${e.o.map(o => `<button class="opt ${r ? o === e.bon ? "ok" : o === r.v ? "no" : "" : ""}" data-a="forme" data-t="${esc(o)}" ${r ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>`;
+  else if (e.k === "forme") c = `<h1 class="ask">${selon(FORMES_EN, FORMES_NL)[e.q]}</h1><div><div class="word">${esc(m.w)}</div><p class="fr" style="margin-top:8px">${esc(m.f)}</p></div><div class="opts">${e.o.map(o => `<button class="opt ${r ? o === e.bon ? "ok" : o === r.v ? "no" : "" : ""}" data-a="forme" data-t="${esc(o)}" ${r ? "disabled" : ""}>${esc(o)}</button>`).join("")}</div>`;
   else if (e.k === "paires") {
     const p = ui.pa || { ok: [] }, bt = (i, x, col) => `<button class="opt ${p.ok.includes(i) ? "pris" : p[col] === i ? "sel" : ""}" data-a="paire" data-c="${col}" data-n="${i}" ${p.ok.includes(i) ? "disabled" : ""}>${esc(x)}</button>`;
     c = `<h1 class="ask">Retrouve les paires</h1><div class="paires"><div class="opts">${e.l.map((w, i) => bt(i, w, "g")).join("")}</div><div class="opts">${e.d.map(i => bt(i, PAR[e.l[i]].f.split(",")[0], "d")).join("")}</div></div>`;
@@ -722,9 +850,9 @@ APRES.ses = () => { if (!ui.rep) $("#mot")?.focus({ preventScroll: true }); };
 function jouer() { const e = ui.file[ui.i], m = e && PAR[e.w]; if (!m) return; if (e.k === "intro") dire(m.w + ". " + L.phrase(m)); if (e.k === "ecoute" || e.son) dire(L.phrase(m)); if (e.k === "tri") dire(m.w); }
 
 // k : compétence travaillée (m mots, p phrases, e écoute, o parole). Le temps ne compte que quand tu réponds, 25 secondes au plus par réponse.
-function compter(k) { const j = AUJ(), d = S.days[j] || { n: 0 }, t = Date.now(), s = Math.round(Math.min(25, (t - Math.max(etapeA, t - 25e3)) / 1000)); S.days[j] = { ...d, n: d.n + 1, t, s: (d.s || 0) + (k ? s : 0), ...(k ? { c: { ...d.c, [k]: (d.c?.[k] || 0) + 1 } } : {}) }; }
+function compter(k) { const j = AUJ(), d = S.days[j] || { n: 0 }, t = Date.now(), s = Math.max(0, Math.round(Math.min(25, (t - Math.max(etapeA, t - 25e3, compter.fin || 0)) / 1000))); compter.fin = t; S.days[j] = { ...d, n: d.n + 1, t, s: (d.s || 0) + (k ? s : 0), ...(k ? { c: { ...d.c, [k]: (d.c?.[k] || 0) + 1 } } : {}) }; }
 function marque(id) { compter(id === "chat" ? "o" : ""); const d = S.days[AUJ()]; d.m = { ...d.m, [id]: (d.m?.[id] || 0) + 1 }; sauver(); }
-const quand = c => { const n = c.u - AUJ(); return n <= 1 ? "On se revoit demain" : n < 30 ? `On se revoit dans ${n} jours` : `On se revoit dans ${Math.round(n / 30)} mois`; };
+const quand = c => { const n = c.u - AUJ(); return n <= 0 ? "À revoir aujourd'hui" : n === 1 ? "On se revoit demain" : n < 30 ? `On se revoit dans ${n} jours` : `On se revoit dans ${Math.round(n / 30)} mois`; };
 function repondre(note, v, quoi) {
   const e = ui.file[ui.i], m = PAR[e.w], cle = e.c || e.w, gr = m.p === "g", ok = note > 1; let suite = "";
   if (e.g && !e.bis) {
@@ -743,7 +871,7 @@ function repondre(note, v, quoi) {
   if (retour) ui.file.splice(Math.min(ui.file.length, ui.i + 4), 0, etape(e.k === "build" || e.k === "oral" ? e.k : S.set.oral === 2 ? "oral" : "type", e.w, { c: e.c, bis: (e.bis || 0) + 1 }));   // une erreur revient un peu plus loin, deux fois au plus
   const bravo = ["Exact", "Bien vu", "Parfait", "C'est ça"][ui.i % 4];
   const entiere = e.k === "build" || e.k === "oral"; ui.or = null;
-  ui.rep = { v, html: `<div class="fb ${ok ? "ok" : "no"}" role="status"><b>${ok ? quoi === "faute" ? "Presque parfait" : quoi === "forme" ? "Bon mot, mauvaise forme" : combo > 2 ? `${bravo}, ${combo} d'affilée` : bravo : esc(entiere ? L.phrase(m) : L.cible(m))}</b><p>${quoi ? `Ici, on écrit « ${esc(L.cible(m))} ».` : ok ? esc(e.k === "build" || gr ? L.phrase(m) : `${m.w} : ${m.f}`) : esc(entiere || gr ? m.t : m.f)}</p>${suite || !ok ? `<small>${ok ? suite : gr && !e.bis ? typo(GRAM.find(g => g.id === m.id).piege) : retour ? "On y revient dans un instant." : "Laisse reposer, ce mot reviendra bientôt."}</small>` : ""}</div>` };
+  ui.rep = { v, html: `<div class="fb ${ok ? "ok" : "no"}" role="status"><b>${ok ? quoi === "faute" ? "Presque parfait" : quoi === "aussi" ? "Juste aussi" : quoi === "article" ? "Bon mot, mauvais article" : quoi === "forme" ? "Bon mot, mauvaise forme" : combo > 2 ? `${bravo}, ${combo} d'affilée` : bravo : esc(entiere ? L.phrase(m) : L.cible(m))}</b><p>${quoi === "article" ? `On dit « ${esc(m.w)} ».` : quoi === "aussi" ? `Ça se dit aussi. Ici, le mot à retenir : « ${esc(L.cible(m))} ».` : quoi ? `Ici, on écrit « ${esc(L.cible(m))} ».` : ok ? esc(e.k === "build" || gr ? L.phrase(m) : `${m.w} : ${m.f}`) : esc(entiere || gr ? m.t : m.f)}</p>${suite || !ok ? `<small>${ok ? suite : gr && !e.bis ? typo(GRAM.find(g => g.id === m.id).piege) : retour ? "On y revient dans un instant." : "Laisse reposer, ce mot reviendra bientôt."}</small>` : ""}</div>` };
   sauver(); rendre(); if (!ok) $(".stage").classList.add("shake");
   setTimeout(() => dire(L.phrase(m)), ok ? 260 : 380);
 }
@@ -776,14 +904,14 @@ const PARTIES = { mem: "Tes mots, sans aide", ph: "Complète la phrase", ec: "Qu
 VUES.bilan = () => {
   const b = ui.B; if (!b) return VUES.home();
   const n = bilans().length, quitte = `<button class="ico" data-a="btard" aria-label="Quitter, faire ça plus tard">${I.x}</button>`;
-  if (!b.go) return `<main class="blue"><div class="full in col"><div class="sbar">${quitte}</div><div class="mid"><h1>${n ? "Où en es-tu vraiment ?" : "Ton point de départ."}</h1><p>${n ? "Mêmes difficultés que la dernière fois, mais des questions nouvelles." : "Une photo de ton anglais aujourd'hui. Dans un mois, on refait la même avec d'autres questions, et on compare."}</p><p>Six minutes : tes mots, des phrases, de l'écoute, puis 45 secondes où tu parles. Pas de note, pas de correction. Si tu ne sais pas, dis-le : deviner fausserait tes progrès.</p></div><button class="btn" data-a="bgo">Commencer</button><button class="btn ghost" data-a="btard">Pas aujourd'hui</button></div></main>`;
+  if (!b.go) return `<main class="blue"><div class="full in col"><div class="sbar">${quitte}</div><div class="mid"><h1>${n ? "Où en es-tu vraiment ?" : "Ton point de départ."}</h1><p>${n ? "Mêmes difficultés que la dernière fois, mais des questions nouvelles." : selon("Une photo de ton anglais", "Une photo de ton néerlandais") + " aujourd'hui. Dans un mois, on refait la même avec d'autres questions, et on compare."}</p><p>Six minutes : tes mots, des phrases, de l'écoute, puis 45 secondes où tu parles. Pas de note, pas de correction. Si tu ne sais pas, dis-le : deviner fausserait tes progrès.</p></div><button class="btn" data-a="bgo">Commencer</button><button class="btn ghost" data-a="btard">Pas aujourd'hui</button></div></main>`;
   const e = b.file[b.i], m = PAR[e.w], tete = `<div class="sbar">${e.k === "par" && b.micro ? arc(1).replace('class="prog"', 'class="prog fond"').replace("--p:1.0000", "animation-duration:45s") : arc(b.i / b.file.length)}${quitte}<span class="mut sm">${b.i + 1} / ${b.file.length}</span></div>`;
   if (e.k === "par") {
     const muet = sansMicro(), dit = b.par;
-    return `<main class="ses in col">${tete}<div class="stage"><h1 class="ask">${PARTIES.par}</h1><p class="ex" style="font-size:calc(30*var(--u))">Raconte ta journée d'hier.</p><p class="mut">${dit ? "Voilà ce que j'ai compris :" : muet ? "Pas de micro ici : écris ce que tu dirais, sans traducteur." : "En anglais, pendant 45 secondes. Fais des fautes, mélange, continue : c'est justement ce qu'on veut mesurer."}</p>${muet && !dit ? `<textarea class="inp" id="recit" rows="6" style="height:auto;padding:16px 20px;font-size:calc(18*var(--u));font-weight:400;line-height:1.4" aria-label="Ton récit en anglais">${esc(b.brouillon || "")}</textarea>` : `<p id="direct" class="ex" style="font-size:calc(20*var(--u));font-weight:500" role="status">${esc(dit?.texte || "")}</p>`}</div>
+    return `<main class="ses in col">${tete}<div class="stage"><h1 class="ask">${PARTIES.par}</h1><p class="ex" style="font-size:calc(30*var(--u))">Raconte ta journée d'hier.</p><p class="mut">${dit ? "Voilà ce que j'ai compris :" : muet ? "Pas de micro ici : écris ce que tu dirais, sans traducteur." : selon("En anglais", "En néerlandais") + ", pendant 45 secondes. Fais des fautes, mélange, continue : c'est justement ce qu'on veut mesurer."}</p>${muet && !dit ? `<textarea class="inp" id="recit" rows="6" style="height:auto;padding:16px 20px;font-size:calc(18*var(--u));font-weight:400;line-height:1.4" aria-label="Ton récit">${esc(b.brouillon || "")}</textarea>` : `<p id="direct" class="ex" style="font-size:calc(20*var(--u));font-weight:500" role="status">${esc(dit?.texte || "")}</p>`}</div>
     <div class="foot">${dit ? `<button class="btn" data-a="bfin" id="go">Voir mon résultat</button><button class="btn ghost" data-a="brefaire">Recommencer</button>` : muet ? `<button class="btn" data-a="becrit" id="go">J'ai fini</button><button class="btn ghost" data-a="bfin">Passer</button>` : `<button class="btn mic ${b.micro ? "live" : ""}" data-a="bparle" id="go">${I.mic}<span>${b.micro ? "J'ai fini" : "Je commence à parler"}</span></button>${b.micro ? "" : `<button class="btn ghost" data-a="bfin">Passer</button>`}`}</div></main>`;
   }
-  const c = e.k === "mem" ? `<div><p class="ex">${trous(m, false)}</p><p class="fr" style="margin-top:8px">${esc(m.t)}</p></div><form data-f="mot"><input class="inp" id="mot" aria-label="Le mot qui manque" placeholder="Le mot anglais" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>`
+  const c = e.k === "mem" ? `<div><p class="ex">${trous(m, false)}</p><p class="fr" style="margin-top:8px">${esc(m.t)}</p></div><form data-f="mot"><input class="inp" id="mot" aria-label="Le mot qui manque" placeholder="${selon("Le mot anglais", "Le mot néerlandais")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></form>`
     : `${e.k === "ph" ? `<p class="ex" style="font-size:calc(28*var(--u))">${esc(e.q).replace("___", "<u>&#8203;</u>")}</p>` : `<button class="ear" data-a="dire" data-t="${esc(e.q)}" aria-label="Écouter">${I.son}</button>`}<div class="opts">${e.o.map(o => `<button class="opt" data-a="brep" data-t="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
   return `<main class="ses in col">${tete}<div class="stage"><h1 class="ask">${PARTIES[e.k]}</h1>${c}</div><div class="foot"><button class="btn quiet" data-a="${e.k === "mem" ? "bmem" : "brep"}" data-t="" id="go">Je ne sais pas</button></div></main>`;
 };
@@ -800,14 +928,14 @@ function monologue(direct, fini) {
   const clore = err => { if (clos) return; clos = true; clearTimeout(h); off.forEach(f => f()); oreille = null; sessionAudio("playback"); fini(`${acquis} ${cours}`.trim(), Math.max(1, Math.round((Math.min(Date.now(), fin) - t0) / 1000)), err); };
   const encore = () => !stop && Date.now() < fin - 1500 && ++tours < 15;
   if (dictee) {
-    const d = dictee, part = () => d.start({ language: "en-" + S.set.acc }).catch(e => non(e?.code)), non = c => { if (/not_granted|unavailable/.test(c)) { dictee = null; refus = !Reco; clore("refus"); } else encore() ? setTimeout(part, 250) : clore(); };
+    const d = dictee, part = () => d.start({ language: LG + "-" + S.set.acc }).catch(e => non(e?.code)), non = c => { if (/not_granted|unavailable/.test(c)) { dictee = null; refus = !Reco; clore("refus"); } else encore() ? setTimeout(part, 250) : clore(); };
     off.push(d.onPartial(e => { cours = e.text; direct(`${acquis} ${cours}`); }), d.onFinal(e => { acquis += " " + e.text; cours = ""; direct(acquis); }), d.onState(e => { if (e.state === "idle" && !clos) non(e.reason); }));
     oreille = { stop: () => { stop = true; d.stop(); setTimeout(clore, 1500); } }; part();
   } else {
     const part = () => {
-      const r = new Reco(); r.lang = "en-" + S.set.acc; r.interimResults = r.continuous = true;
+      const r = new Reco(); r.lang = LG + "-" + S.set.acc; r.interimResults = r.continuous = true;
       r.onresult = e => { cours = [...e.results].map(y => y[0].transcript).join(" "); direct(`${acquis} ${cours}`); };
-      r.onerror = e => { if (/not-allowed|service|capture|language/.test(e.error)) { refus = true; clore("refus"); } };
+      r.onerror = e => { if (/not-allowed|service|capture|language/.test(e.error)) { refus = true; clore("refus"); } else if (e.error === "network") { stop = true; clore("reseau"); } };
       r.onend = () => { acquis += " " + cours; cours = ""; encore() ? setTimeout(() => { if (!clos) try { part(); } catch { clore(); } }, 120) : clore(); };
       oreille = { stop: () => { stop = true; r.stop(); setTimeout(clore, 1500); } }; r.start();
     };
@@ -821,10 +949,10 @@ function finBilan() {
 }
 // Claude relit ce que tu as dit : la version naturelle, et un seul conseil
 async function relire(j) {
-  const p = S.b[j]?.par; if (!sample || !p?.texte || p.mots < 5) return;
+  const p = S.b[j]?.par; if (!sample || !p?.texte || p.mots < 5) return; const lg = LG;
   try {
-    const o = await sample.json(`A French-speaking adult learner of English was asked to say in English what they did yesterday. This is an automatic transcript, so ignore punctuation, capitals and obvious transcription errors: ${JSON.stringify(p.texte)}. Reply with only JSON: {"better": the same content in simple natural English that this learner could realistically say (same length), "tip": the single most useful thing to improve, in one short simple French sentence using "tu", with one tiny example}`, { cache: false });
-    if (typeof o?.better !== "string") return; S.b[j] = { ...S.b[j], t: Date.now(), par: { ...p, mieux: o.better.slice(0, 900), conseil: String(o.tip || "").slice(0, 300) } }; sauver(); if (ui.v === "finbilan") rendre();
+    const o = await sample.json(`A French-speaking adult learner of ${selon("English", "Dutch")} was asked to say in ${selon("English", "Dutch")} what they did yesterday. This is an automatic transcript, so ignore punctuation, capitals and obvious transcription errors: ${JSON.stringify(p.texte)}. Reply with only JSON: {"better": the same content in simple natural ${selon("English", "Dutch")} that this learner could realistically say (same length), "tip": the single most useful thing to improve, in one short simple French sentence using "tu", with one tiny example}`, { cache: false });
+    if (typeof o?.better !== "string") return; ecrireDans(lg, s => { if (s.b?.[j]) s.b[j] = { ...s.b[j], t: Date.now(), par: { ...p, mieux: o.better.slice(0, 900), conseil: String(o.tip || "").slice(0, 300) } }; }); if (lg === LG && ui.v === "finbilan") rendre();
   } catch { }
 }
 const pct = ([a, n]) => n ? Math.round(100 * a / n) : null;
@@ -842,7 +970,7 @@ const COMP = [["m", "Mots", "seance"], ["p", "Phrases", "gram"], ["e", "Écoute"
 function tracer(c) {
   const n = c.length, W = 340, H = 168, g = 8, d = 34, h = 14, bas = 24, mj = Math.max(30, Math.ceil(n / 30) * 30), haut = Math.max(10, ...c), pas = [5, 10, 25, 50, 100, 200, 250, 500].find(p => haut / p <= 3.2) || 1000, my = Math.ceil(haut / pas) * pas;
   const x = i => g + (W - g - d) * i / (mj - 1), y = v => H - bas - (H - bas - h) * v / my, L1 = c.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""), z = c.at(-1);
-  return `<svg class="trace" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mots appris ici : ${z} en ${pl(n, "jour")}"><defs><linearGradient id="aire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffb84d" stop-opacity=".32"/><stop offset="1" stop-color="#ffb84d" stop-opacity="0"/></linearGradient></defs>
+  return `<svg class="trace" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mots appris ici : ${z} en ${pl(n, "jour")}"><defs><linearGradient id="aire" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--or)" stop-opacity=".32"/><stop offset="1" style="stop-color:var(--or)" stop-opacity="0"/></linearGradient></defs>
   ${Array.from({ length: my / pas + 1 }, (_, i) => `<path class="gr" d="M${g} ${y(i * pas)}H${W - d}"/><text x="${W - d + 6}" y="${y(i * pas) + 4}">${i * pas}</text>`).join("")}${[1, mj / 2, mj].map((q, i) => `<text x="${x(q - 1)}" y="${H - 6}" text-anchor="${["start", "middle", "end"][i]}">jour ${q}</text>`).join("")}
   <path d="${L1}L${x(n - 1)} ${y(0)}L${x(0)} ${y(0)}z" fill="url(#aire)" stroke="none"/><path class="li" d="${L1}"/><g class="viseur" hidden><path d="M0 ${h}V${H - bas}"/><circle r="4.500"/></g><circle class="pt" cx="${x(n - 1)}" cy="${y(z)}" r="5"/></svg>`;
 }
@@ -852,11 +980,11 @@ VUES.prog = () => {
   const mx = Math.max(1, ...Object.values(sem)), som = Object.values(sem).reduce((p, q) => p + q, 0), faible = COMP.reduce((p, q) => sem[q[0]] < sem[p[0]] ? q : p), projet = n > 9 && tot > 9 ? Math.round(tot / n * 120 * (ret / tot) / 10) * 10 : 0;
   return `<main class="in col" style="padding-bottom:calc(40px + var(--bot))"><div class="head"><button class="ico" data-a="aller" data-v="home" aria-label="Retour" style="margin-left:-12px">${I.ret}</button><h1>Jour ${n}</h1></div>
   <section class="sec"><p class="etat">${tot ? `<b>${tot}</b> ${tot > 1 ? "mots appris" : "mot appris"} ici, <b>${ret}</b> encore en mémoire aujourd'hui.` : "Ta courbe commence avec ton premier mot."}</p>${tot ? `<div class="graphe">${tracer(c)}<p class="lu mut sm" aria-live="polite">Touche la courbe pour voir un jour précis.</p></div>${projet > ret ? `<p class="mut sm">À ce rythme, tu en retiendrais environ ${projet} au jour 120. C'est une estimation, pas une promesse.</p>` : ""}` : ""}</section>
-  <section class="sec"><h2>Avant, maintenant</h2>${z ? `${comparer(l)}<p class="mut sm" style="margin-top:12px">${l.length > 1 ? `Jour ${numJour(a.j)} comparé au jour ${numJour(z.j)}, avec des questions différentes.` : `Mesuré au jour ${numJour(z.j)}.`} ${prochainPoint().replace(/^\. /, "")}.</p>` : `<p class="mut" style="margin-bottom:14px">Six minutes pour prendre la photo de ton anglais aujourd'hui. Sans elle, impossible de prouver que tu progresses.</p>`}${!z || AUJ() - z.j >= 30 ? `<button class="btn" data-a="bilan">${z ? "Faire le point du mois" : "Poser mon point de départ"}</button>` : ""}</section>
+  <section class="sec"><h2>Avant, maintenant</h2>${z ? `${comparer(l)}<p class="mut sm" style="margin-top:12px">${l.length > 1 ? `Jour ${numJour(a.j)} comparé au jour ${numJour(z.j)}, avec des questions différentes.` : `Mesuré au jour ${numJour(z.j)}.`} ${prochainPoint().replace(/^\. /, "")}.</p>` : `<p class="mut" style="margin-bottom:14px">Six minutes pour prendre la photo de ton ${selon("anglais", "néerlandais")} aujourd'hui. Sans elle, impossible de prouver que tu progresses.</p>`}${!z || AUJ() - z.j >= 30 ? `<button class="btn" data-a="bilan">${z ? "Faire le point du mois" : "Poser mon point de départ"}</button>` : ""}</section>
   ${l.some(b => b.par?.texte) ? `<section class="sec"><h2>Ce que tu savais dire</h2>${l.filter(b => b.par?.texte).map(b => `<div class="recit"><small>Jour ${numJour(b.j)}</small><p>« ${esc(b.par.texte)} »</p></div>`).join("")}</section>` : ""}
   <section class="sec"><h2>Étape ${k + 1} sur 4 : ${e.n}</h2><p class="mut">${e.but}</p><div class="etapes">${L.ETAPES.map((q, i) => `<div class="${i < k ? "ok" : i === k ? "ici" : ""}"><i style="--w:${i < k ? 100 : i > k ? 0 : act % 30 / .3}%"></i><span>${q.n}</span></div>`).join("")}</div>${k < 3 ? `<p class="mut sm">Encore ${pl(reste, "jour")} d'entraînement avant «\u00a0${L.ETAPES[k + 1].n}\u00a0»\u00a0: exercices plus durs, plus d'oral, histoires plus longues.</p>` : ""}</section>
   ${som > 9 ? `<section class="sec"><h2>Tes 7 derniers jours</h2><div class="comp">${COMP.map(([q, t]) => `<div><span>${t}</span><i style="--w:${100 * sem[q] / mx}%"></i><b>${sem[q]}</b></div>`).join("")}</div>${sem[faible[0]] < som * .12 ? `<p class="mut" style="margin:14px 0">${{ m: "Tu as peu révisé tes mots", p: "Tu as construit peu de phrases", e: "Tu as peu écouté", o: "Tu as très peu parlé" }[faible[0]]} cette semaine. C'est là que tu gagneras le plus.</p><button class="btn quiet" data-a="${faible[2]}">Travailler ça maintenant</button>` : ""}</section>` : ""}
-  <section class="sec"><h2>Ton temps</h2><p>${h < 1 ? pl(Math.max(1, Math.round(h * 60)), "minute") : `${h.toFixed(1).replace(".", ",")} heures`} d'anglais actif, sur ${pl(act, "jour")}.</p><p class="mut sm" style="margin-top:8px">Repère honnête : Cambridge compte environ 200 heures guidées pour monter d'un niveau complet. En 4 mois, vise une différence nette sur tes mots et tes phrases, pas un niveau entier. Ce que tu fais en dehors (séries, musique, discussions) compte aussi.</p></section></main>`;
+  <section class="sec"><h2>Ton temps</h2><p>${h < 1 ? pl(Math.max(act ? 1 : 0, Math.round(h * 60)), "minute") : `${h.toFixed(1).replace(".", ",")} heures`} ${selon("d'anglais", "de néerlandais")} actif, sur ${pl(act, "jour")}.</p><p class="mut sm" style="margin-top:8px">Repère honnête : Cambridge compte environ 200 heures guidées pour monter d'un niveau complet. En 4 mois, vise une différence nette sur tes mots et tes phrases, pas un niveau entier. Ce que tu fais en dehors (séries, musique, discussions) compte aussi.</p></section></main>`;
 };
 APRES.prog = () => {
   const s = $(".trace"); if (!s) return; const c = L.courbe(S), v = $(".viseur"), lu = $(".lu"), mj = Math.max(30, Math.ceil(c.length / 30) * 30), pts = s.querySelector(".li"), total = c.length;
@@ -892,17 +1020,17 @@ async function hist() {
   ecrit = true; aller("hist");
   const l = duJour(), g = GRAM.filter(x => S.g[x.id]).slice(-3).map(x => x.titre);
   try {
-    const o = await sample.json(`Write a very short, funny or surprising everyday story in English for a French-speaking adult learner. Grammar level: ${S.test?.niv || "A2"} (CEFR): short, simple sentences. The learner knows about ${S.test?.v || 1000} common words, so apart from the target words use only very common words. Target words, each used once if it fits naturally (any correct form): ${l.join(", ")}. Wrap every target word used in *asterisks* (nothing else).${g.length ? ` If natural, use these grammar points: ${g.join("; ")}.` : ""} ${phase().hist} sentences. Then 3 comprehension questions in simple English, with 3 short options each, exactly one correct according to the story. Reply with only JSON: {"title": string, "lines": [[english sentence, natural French translation], ...], "questions": [{"q": string, "options": [string, string, string], "answer": string identical to one option}]}`, { cache: false });
+    const o = await sample.json(`Write a very short, funny or surprising everyday story in ${selon("English", "Dutch")} for a French-speaking adult learner. Grammar level: ${S.test?.niv || "A2"} (CEFR): short, simple sentences. The learner knows about ${S.test?.v || 1000} common words, so apart from the target words use only very common words. Target words, each used once if it fits naturally (any correct form): ${l.join(", ")}. Wrap every target word used in *asterisks* (nothing else).${g.length ? ` If natural, use these grammar points: ${g.join("; ")}.` : ""} ${phase().hist} sentences. Then 3 comprehension questions in simple ${selon("English", "Dutch")}, with 3 short options each, exactly one correct according to the story. Reply with only JSON: {"title": string, "lines": [[${selon("english", "dutch")} sentence, natural French translation], ...], "questions": [{"q": string, "options": [string, string, string], "answer": string identical to one option}]}`, { cache: false });
     const t = x => typeof x === "string" && x.length > 0 && x.length < 400, li = (o?.lines || []).filter(x => t(x?.[0]) && t(x?.[1]) && x[0].split("*").length % 2).slice(0, 20), q = (o?.questions || []).filter(x => t(x?.q) && Array.isArray(x.options) && x.options.every(t) && x.options.includes(x.answer)).slice(0, 3);
     if (li.length < 4 || !q.length) throw 0;
-    histoire = { j: AUJ(), titre: String(o.title || "Today's story").slice(0, 120), l: li.map(x => [x[0], x[1]]), q: q.map(x => ({ q: x.q, o: melange(x.options), r: x.answer })) }; ecrire("mille.hist", histoire);
+    histoire = { j: AUJ(), titre: String(o.title || selon("Today's story", "Het verhaal van vandaag")).slice(0, 120), l: li.map(x => [x[0], x[1]]), q: q.map(x => ({ q: x.q, o: melange(x.options), r: x.answer })) }; ecrire("mille.hist", histoire);
   } catch (e) { toast(ERR(e)); }
   ecrit = false; if (ui.v === "hist") rendre();
 }
 
 /* ---------- défi 60 secondes ---------- */
 let chrono;
-const tirer = () => { const v = ui.vivier, m = PAR[v[Math.random() * v.length | 0]], x = melange(MOTS.filter(o => o.p === m.p && o.f !== m.f && Math.abs(o.r - m.r) < 1500))[0] || MOTS[0]; ui.ec.m = m.w; ui.ec.o = melange([m.f, x.f]); };
+const tirer = () => { const v = ui.vivier, m = PAR[v[Math.random() * v.length | 0]], x = melange(MOTS.filter(o => o.p === m.p && !partage(o, m) && Math.abs(o.r - m.r) < 1500))[0] || MOTS[0]; ui.ec.m = m.w; ui.ec.o = melange([m.f, x.f]); };
 function eclair() {
   const l = MOTS.filter(m => L.apprise(S.cards[m.w])), c = melange(MOTS.filter(m => L.suppose(S, m) && m.r > 400)).slice(0, Math.max(40, l.length));
   if (l.length + c.length < 10) return toast("Apprends d'abord quelques mots, puis reviens te défier.");
@@ -910,7 +1038,7 @@ function eclair() {
 }
 VUES.eclair = () => { const e = ui.ec; if (!e || !PAR[e.m]) return VUES.home(); return `<main class="ses in col"><div class="sbar"><button class="ico" data-a="aller" data-v="home" aria-label="Quitter le défi">${I.x}</button>${arc(1).replace('class="prog"', `class="prog fond"`).replace("--p:1.0000", `animation-delay:-${(60 - (e.fin - Date.now()) / 1000).toFixed(2)}s`)}<b style="font-size:calc(26*var(--u));min-width:44px;text-align:right">${e.s}</b></div><div class="stage" style="animation:none"><div class="word" style="text-align:center">${esc(e.m)}</div></div><div class="foot"><div class="opts">${e.o.map(o => `<button class="opt gros" data-a="ec" data-t="${esc(o)}">${esc(o)}</button>`).join("")}</div></div></main>`; };
 APRES.eclair = () => { clearTimeout(chrono); if (ui.ec) chrono = setTimeout(finEclair, Math.max(0, ui.ec.fin - Date.now())); };
-function finEclair() { if (ui.v !== "eclair") return; const s = ui.ec.s; ui.neuf = s > S.rec; if (ui.neuf) S.rec = s; marque("eclair"); aller("fineclair"); }
+function finEclair() { if (ui.v !== "eclair") return; const s = ui.ec.s; ui.neuf = s > S.rec; if (ui.neuf) S.rec = s; if (s) marque("eclair"); aller("fineclair"); }
 VUES.fineclair = () => `<main class="blue"><div class="full in col"><div class="mid"><p>${ui.neuf ? "Nouveau record !" : `Ton record : ${pl(S.rec, "mot")}`}</p><div class="lvl">${ui.ec?.s ?? 0}</div><p>${ui.ec?.s > 1 ? "mots reconnus" : "mot reconnu"} en 60 secondes</p></div><button class="btn" data-a="eclair">Rejouer</button><button class="btn ghost" data-a="aller" data-v="home">Terminer</button></div></main>`;
 
 VUES.finoral = () => {
@@ -925,7 +1053,7 @@ function parle() {
   ecouter(t => { const d = $("#direct"); if (d && ui.i === i) d.textContent = t; }, (l, err) => {
     if (ui.v !== "ses" || ui.i !== i || ui.rep || ui.file[i] !== e || ui.or?.vu) return;
     if (l.length && (e.k === "test" ? L.compris(l, ORAL[e.p][2]) : L.entendre(l, PAR[e.w]).ok)) return juger(1, l[0]);
-    ui.or = err ? { msg: err === "vide" ? "Je n'ai rien entendu. Réessaie." : "" } : { dit: l[0] };   // jamais compté faux d'office : le micro peut se tromper
+    ui.or = err ? { msg: MOTIF[err] || "" } : { dit: l[0] };   // jamais compté faux d'office : le micro peut se tromper
     if (!err) combo = 0; rendre(); $(".stage").style.animation = "none";
   });
 }
@@ -937,7 +1065,7 @@ function juger(ok, dit) {
 }
 
 /* ---------- premier lancement et test ---------- */
-VUES.hello = () => `<main class="blue accueil"><div class="scene"></div><div class="full in col"><div class="bar"><div class="logo">Mille</div></div><div class="mid"><h1>Chaque mot allume un morceau du monde.</h1><p>Tu pars de Londres. On commence par un test de 4 minutes, pour ne jamais t'apprendre ce que tu sais déjà.</p></div><button class="btn" data-a="test">Passer le test</button><button class="btn ghost" data-a="zero">Je débute, partir de zéro</button><button class="btn ghost" data-a="sauvegarde">Récupérer ma progression</button></div></main>`;
+VUES.hello = () => `<main class="blue accueil"><div class="scene"></div><div class="full in col"><div class="bar">${langues()}</div><div class="mid"><h1>${selon("Chaque mot allume un morceau du monde.", "Chaque mot allume un morceau des Pays-Bas.")}</h1><p>${selon("Tu pars de Londres.", "Tu pars d'Amsterdam.")} On commence par un test de 4 minutes, pour ne jamais t'apprendre ce que tu sais déjà.</p></div><button class="btn" data-a="test">Passer le test</button><button class="btn ghost" data-a="zero">Je débute, partir de zéro</button><button class="btn ghost" data-a="sauvegarde">Récupérer ma progression</button></div></main>`;
 function bande(T) { T.file.push(...melange([...BANDES[T.b].map(([w]) => ({ k: "yn", w, b: T.b })), ...T.faux.splice(0, 3).map(w => ({ k: "yn", w, b: -1 }))])); }
 function test() { const T = ui.T = { file: [], i: 0, b: 0, faux: melange(FAUX_MOTS), bandes: BANDES.map(() => ({ oui: 0, sur: 0 })), fx: { oui: 0, sur: 0 }, sens: { ok: 0, sur: 0 }, phrases: { ok: 0, sur: 0 }, ec: { ok: 0, sur: 0 }, oui: [], rate: 0 }; bande(T); aller("test"); }
 VUES.test = () => {
@@ -988,7 +1116,7 @@ function micro() {
   const m = PAR[ui.pw], b = $("#go"); b.classList.add("live"); b.querySelector("span").textContent = "Je t'écoute…";
   ecouter(() => { }, (l, err) => {
     if (ui.v !== "parler" || PAR[ui.pw] !== m) return;
-    if (err) ui.micmsg = err === "vide" ? "Je n'ai rien entendu, réessaie." : "Pas de micro ici. Ouvre Mille dans Safari ou Chrome pour t'en servir. Tu peux quand même écouter et répéter.";
+    if (err) ui.micmsg = MOTIF[err] || "Pas de micro ici. Ouvre Mille dans Safari ou Chrome pour t'en servir. Tu peux quand même écouter et répéter.";
     else { const r = L.entendre(l, m), n = r.mots.filter(x => x[1]).length; ui.ent = r.mots; ui.micmsg = n === r.mots.length ? "Tout a été compris, bravo." : `${n} mots compris sur ${r.mots.length}. Réécoute, puis réessaie.`; combo = 3; vibre(n === r.mots.length); compter("o"); sauver(); }
     rendre();
   });
@@ -997,7 +1125,7 @@ function micro() {
 /* ---------- conversation ---------- */
 let sample = null, attente = false, chat = lire("mille.chat", null);
 VUES.chat = () => `<main class="chat in col"><div class="sbar"><button class="ico" data-a="aller" data-v="ent" aria-label="Retour">${I.ret}</button><b style="flex:1;font-size:calc(19*var(--u))">${chat ? esc(chat.t) : "Conversation"}</b>${chat ? `<button class="btn ghost" style="width:auto;padding:0 8px" data-a="neuf">Nouvelle</button>` : ""}</div>
-  ${chat ? `<div class="msgs" aria-live="polite">${chat.m.map(x => `<div class="msg ${x.r}">${esc(x.c)}</div>${x.fix ? `<div class="fixe"><b>${esc(x.fix)}</b>${esc(x.pq)}</div>` : ""}`).join("")}${attente ? `<div class="msg a">…</div>` : ""}</div><form class="send" data-f="chat"><textarea id="msg" rows="1" aria-label="Ton message en anglais" placeholder="${sansMicro() ? "Écris en anglais" : "Parle ou écris"}" enterkeyhint="send">${esc(ui.brouillon || "")}</textarea>${sansMicro() ? "" : `<button type="button" class="ico voix" data-a="dicter" aria-label="Parler">${I.mic}</button>`}<button class="ico" aria-label="Envoyer" ${attente ? "disabled" : ""}>${I.env}</button></form>`
+  ${chat ? `<div class="msgs" aria-live="polite">${chat.m.map(x => `<div class="msg ${x.r}">${esc(x.c)}</div>${x.fix ? `<div class="fixe"><b>${esc(x.fix)}</b>${esc(x.pq)}</div>` : ""}`).join("")}${attente ? `<div class="msg a">…</div>` : ""}</div><form class="send" data-f="chat"><textarea id="msg" rows="1" aria-label="Ton message" placeholder="${sansMicro() ? selon("Écris en anglais", "Écris en néerlandais") : "Parle ou écris"}" enterkeyhint="send">${esc(ui.brouillon || "")}</textarea>${sansMicro() ? "" : `<button type="button" class="ico voix" data-a="dicter" aria-label="Parler">${I.mic}</button>`}<button class="ico" aria-label="Envoyer" ${attente ? "disabled" : ""}>${I.env}</button></form>`
     : `<div class="stage" style="justify-content:flex-start"><h1 style="font-size:calc(34*var(--u))">On parle de quoi ?</h1><p class="mut">Claude s'adapte à ton niveau et glisse dans la discussion les mots que tu es en train d'apprendre.</p><p class="mut sm">Tes messages, ton niveau et tes mots récents sont envoyés à Claude pour te répondre. Rien d'autre.</p><div>${SUJETS.map(([t], i) => `<button class="row" data-a="sujet" data-n="${i}"><span><b>${t}</b></span>${I.va}</button>`).join("")}</div></div>`}</main>`;
 APRES.chat = () => { const m = $(".msgs"); if (m) m.scrollTop = m.scrollHeight; };
 const ERR = e => ({ not_granted: "Autorise Claude pour cette page afin de discuter.", rate_limited: "Tu as atteint ta limite d'utilisation de Claude. Réessaie plus tard.", session_expired: "Reconnecte-toi à Claude, puis réessaie." }[e?.code] || "Claude n'a pas répondu. Réessaie.");
@@ -1005,7 +1133,7 @@ async function parlerA() {
   if (!sample) { toast("La conversation marche seulement quand Mille est ouverte dans Claude."); return false; }
   attente = true; rendre();
   const enCours = Object.entries(S.cards).filter(([, c]) => !c.q && !c.k).sort((a, b) => b[1].t - a[1].t).slice(0, 15).map(x => x[0]), c = chat;
-  const regles = `You are helping a French speaker practise English through a role-play. You play: ${c.r}. Learner level: ${S.test?.niv || "A1"} (CEFR). Rules: write natural spoken English, at most 2 short sentences, only slightly above the learner's level, and end with a question. When natural, reuse some of these words the learner is studying: ${enCours.join(", ") || "none yet"}. Check the learner's LAST message: if it has a real mistake or is unnatural, give the corrected full sentence and a one-sentence explanation in French; the learner often dictates, so ignore spelling, capitals, punctuation and obvious transcription errors, and correct only grammar, word choice and unnatural phrasing. Reply with only a JSON object: {"reply": string, "correction": string or null, "why_fr": string or null}.`;
+  const regles = `You are helping a French speaker practise ${selon("English", "Dutch")} through a role-play. You play: ${c.r}. Learner level: ${S.test?.niv || "A1"} (CEFR). Rules: write natural spoken ${selon("English", "Dutch")}, at most 2 short sentences, only slightly above the learner's level, and end with a question. When natural, reuse some of these words the learner is studying: ${enCours.join(", ") || "none yet"}. Check the learner's LAST message: if it has a real mistake or is unnatural, give the corrected full sentence and a one-sentence explanation in French; the learner often dictates, so ignore spelling, capitals, punctuation and obvious transcription errors, and correct only grammar, word choice and unnatural phrasing. Reply with only a JSON object: {"reply": string, "correction": string or null, "why_fr": string or null}.`;
   try {
     const o = await sample.json([{ role: "user", content: regles }, ...(c.m.length ? c.m.slice(-16).map(x => ({ role: x.r === "u" ? "user" : "assistant", content: x.r === "u" ? x.c : JSON.stringify({ reply: x.c }) })) : [{ role: "user", content: "(Start the conversation.)" }])], { cache: false });
     if (typeof o?.reply !== "string") throw 0;
@@ -1015,27 +1143,27 @@ async function parlerA() {
 }
 async function etendre(b) {
   if (!sample) return toast("Ouvre Mille dans Claude pour obtenir de nouveaux mots.");
-  b.disabled = true; b.textContent = "Claude prépare tes mots…";
+  const lg = LG, v0 = ui.v, mots0 = MOTS, par0 = PAR, la = () => lg === LG && ui.v === v0; b.disabled = true; b.textContent = "Claude prépare tes mots…";
   try {
-    const l = await sample.json(`Create 20 useful English words or expressions for a French speaker of CEFR level ${S.test?.niv || "B1"}, slightly above that level, common in everyday speech. Avoid words spelled the same in French. Do not use any of these: ${MOTS.filter(m => m.n > 1).map(m => m.w).join(", ")}. For each: a short natural example sentence where every other word is very common, with the target wrapped in asterisks, and its French translation. Reply with only a JSON array of {"w": word, "p": one of "v","n","a","r","x" (verb, noun, adjective, adverb, expression), "f": short French meaning, "e": "I *need* your help.", "t": French translation of the sentence}.`, { cache: false });
-    const ok = (Array.isArray(l) ? l : []).filter(m => ["w", "p", "f", "e", "t"].every(k => typeof m?.[k] === "string" && m[k].length < 200) && m.e.split("*").length === 3 && !PAR[m.w.toLowerCase()]).slice(0, 20);
+    const l = await sample.json(`Create 20 useful ${selon("English", "Dutch")} words or expressions for a French speaker of CEFR level ${S.test?.niv || "B1"}, slightly above that level, common in everyday speech. Avoid words spelled the same in French. Do not use any of these: ${MOTS.filter(m => m.n > 1).map(m => m.w).join(", ")}. For each: a short natural example sentence where every other word is very common, with the target wrapped in asterisks, and its French translation. Reply with only a JSON array of {"w": word, "p": one of "v","n","a","r","x" (verb, noun, adjective, adverb, expression), "f": short French meaning, "e": ${selon('"I *need* your help."', '"Ik *zoek* mijn sleutels." (for a noun, "w" includes its article: "de man", "het huis")')}, "t": French translation of the sentence}.`, { cache: false });
+    const ok = (Array.isArray(l) ? l : []).filter(m => ["w", "p", "f", "e", "t"].every(k => typeof m?.[k] === "string" && m[k].length < 200) && m.e.split("*").length === 3 && !par0[m.w.toLowerCase()]).slice(0, 20);
     if (!ok.length) throw 0;
-    const r = Math.max(...MOTS.map(m => m.r)); S.x.push(...ok.map((m, i) => ({ w: m.w.toLowerCase(), p: m.p, f: m.f, e: m.e, t: m.t, n: 3, r: r + i + 1, d: [] }))); indexer(); sauver(); rendre(); toast(`${ok.length} mots ajoutés`);
-  } catch (e) { toast(ERR(e)); rendre(); }
+    const r = Math.max(...mots0.map(m => m.r)); ecrireDans(lg, s => (s.x ||= []).push(...ok.filter(m => !s.x.some(y => y.w === m.w.toLowerCase())).map((m, i) => ({ w: m.w.toLowerCase(), p: m.p, f: m.f, e: m.e, t: m.t, n: 3, r: r + i + 1, d: [] })))); if (la()) rendre(); toast(`${ok.length} mots ajoutés`);
+  } catch (e) { toast(ERR(e)); if (la()) rendre(); }
 }
 
 /* ---------- réglages ---------- */
 VUES.reg = () => `<main class="in col" style="padding-bottom:calc(40px + var(--bot))"><div class="head"><button class="ico" data-a="aller" data-v="home" aria-label="Retour" style="margin-left:-12px">${I.ret}</button><h1>Réglages</h1></div>
   ${appris().length ? `<div class="set"><span>Animation de fin de séance<small>Revoir tes derniers mots s'allumer sur le globe.</small></span><button class="btn quiet" style="width:auto;min-height:44px;font-size:calc(16*var(--u))" data-a="revoir">Revoir</button></div>` : ""}
-  <div class="set"><span>Accent</span><div class="seg">${[["US", "Américain"], ["GB", "Britannique"]].map(([k, t]) => `<button data-a="accent" data-v="${k}" class="${S.set.acc === k ? "on" : ""}" aria-pressed="${S.set.acc === k}">${t}</button>`).join("")}</div></div>
-  <div class="set"><span>Voix anglaise<small>Sans la voix, l'écoute devient de la lecture.</small></span><div class="seg">${[[1, "Oui"], [0, "Non"]].map(([k, t]) => `<button data-a="regson" data-n="${k}" class="${+S.set.son === k ? "on" : ""}" aria-pressed="${+S.set.son === k}">${t}</button>`).join("")}</div></div>
+  <div class="set"><span>Accent</span><div class="seg">${selon([["US", "Américain"], ["GB", "Britannique"]], [["NL", "Pays-Bas"], ["BE", "Belgique"]]).map(([k, t]) => `<button data-a="accent" data-v="${k}" class="${S.set.acc === k ? "on" : ""}" aria-pressed="${S.set.acc === k}">${t}</button>`).join("")}</div></div>
+  <div class="set"><span>${selon("Voix anglaise", "Voix néerlandaise")}<small>Sans la voix, l'écoute devient de la lecture.</small></span><div class="seg">${[[1, "Oui"], [0, "Non"]].map(([k, t]) => `<button data-a="regson" data-n="${k}" class="${+S.set.son === k ? "on" : ""}" aria-pressed="${+S.set.son === k}">${t}</button>`).join("")}</div></div>
   <div class="set" style="flex-wrap:wrap"><span>Mes réponses<small>Comment tu réponds pendant les séances.</small></span><div class="seg">${[[0, "Écrit"], [1, "Mixte"], [2, "Oral"]].map(([k, t]) => `<button data-a="regoral" data-n="${k}" class="${(S.set.oral ?? 1) === k ? "on" : ""}" aria-pressed="${(S.set.oral ?? 1) === k}">${t}</button>`).join("")}</div></div>
-  <div class="set"><span>Tester la voix<small>Rien sur iPhone ? Vérifie le bouton silencieux et le volume.</small></span><button class="ico" style="background:var(--soft)" data-a="dire" data-t="Hello! Can you hear me?" aria-label="Tester la voix">${I.son}</button></div>
+  <div class="set"><span>Tester la voix<small>Rien sur iPhone ? Vérifie le bouton silencieux et le volume.</small></span><button class="ico" style="background:var(--soft)" data-a="dire" data-t="${selon("Hello! Can you hear me?", "Hallo! Kun je me horen?")}" aria-label="Tester la voix">${I.son}</button></div>
   <div class="set"><span>Niveau ${S.test?.niv || ""}<small>Refaire le test garde tous tes mots appris.</small></span><button class="btn quiet" style="width:auto;min-height:44px;font-size:calc(16*var(--u))" data-a="test">Refaire</button></div>
   <div class="set"><span>Sauvegarde<small>${etat === "ok" ? "" : "Ta progression est sur ce téléphone. Copie-la de temps en temps."}</small></span><button class="btn quiet" style="width:auto;min-height:44px;font-size:calc(16*var(--u))" data-a="sauvegarde">Ouvrir</button></div>
-  <div class="set"><span>Tout effacer<small>Remet la progression à zéro, partout, sans retour possible.</small></span><button class="btn quiet" style="width:auto;min-height:44px;font-size:calc(16*var(--u));color:var(--koink)" data-a="efface">${ui.sur ? "Oui, effacer" : "Effacer"}</button></div>
-  <div class="doc"><h2>Pourquoi ça marche</h2><p><b>Les mots fréquents d'abord.</b> Ce sont ceux que tu entends sans arrêt : chaque mot appris te sert tout de suite. Ici : 1 000 mots de base, puis ${MOTS.filter(m => m.n > 1).length} mots et expressions pour aller plus loin.</p><p><b>Juste avant l'oubli.</b> Chaque mot appris allume un morceau du globe, qui pâlit quand ta mémoire faiblit. Un mot revient quand il te reste environ 90 % de chances de t'en souvenir, et chaque réussite l'éloigne.</p><p><b>Le même mot dans des phrases différentes.</b> Sinon, tu apprends la phrase par cœur et tu ne reconnais plus le mot ailleurs.</p><p><b>Construire, pas seulement reconnaître.</b> ${GRAM.length} structures de phrases, des plus simples aux plus utiles, une nouvelle par jour. Les anciennes reviennent comme les mots.</p><p><b>Une seule nouveauté par phrase.</b> C'est l'idée du « i+1 » : tu comprends tout, sauf le mot à apprendre.</p><p><b>Dix nouveaux mots par jour, pas plus.</b> Chaque mot appris crée des révisions. Ce plafond t'évite d'être noyé dans trois semaines.</p>
-  <p class="mut sm">Globe : Natural Earth et NASA. Fréquences : <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, données CC BY-SA 4.0. Mémoire : <a href="https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm">FSRS-6</a>. Seuils de niveau : Milton et Alexiou, 2009. Le test s'inspire du <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3356522">LexTALE</a>.</p></div></main>`;
+  <div class="set"><span>Tout effacer<small>${selon("Remet ton anglais à zéro, partout. Ton néerlandais ne bouge pas.", "Remet ton néerlandais à zéro, partout. Ton anglais ne bouge pas.")} Tu auras sept jours pour annuler.</small></span><button class="btn quiet" style="width:auto;min-height:44px;font-size:calc(16*var(--u));color:var(--koink)" data-a="efface">${ui.sur ? "Oui, effacer" : "Effacer"}</button></div>
+  <div class="doc"><h2>Pourquoi ça marche</h2><p><b>Les mots fréquents d'abord.</b> Ce sont ceux que tu entends sans arrêt : chaque mot appris te sert tout de suite. ${selon(`Ici : 1 000 mots de base, puis ${MOTS.filter(m => m.n > 1).length} mots et expressions pour aller plus loin.`, `Ici : ${MOTS.length} mots et expressions, triés du plus courant au plus rare.`)}</p><p><b>Juste avant l'oubli.</b> Chaque mot appris allume un morceau du globe, qui pâlit quand ta mémoire faiblit. Un mot revient quand il te reste environ 90 % de chances de t'en souvenir, et chaque réussite l'éloigne.</p><p><b>Le même mot dans des phrases différentes.</b> Sinon, tu apprends la phrase par cœur et tu ne reconnais plus le mot ailleurs.</p><p><b>Construire, pas seulement reconnaître.</b> ${GRAM.length} structures de phrases, des plus simples aux plus utiles, une nouvelle par jour. Les anciennes reviennent comme les mots.</p><p><b>Une seule nouveauté par phrase.</b> C'est l'idée du « i+1 » : tu comprends tout, sauf le mot à apprendre.</p><p><b>Dix nouveaux mots par jour, pas plus.</b> Chaque mot appris crée des révisions. Ce plafond t'évite d'être noyé dans trois semaines.</p>
+  <p class="mut sm">Globe : Natural Earth et NASA. Fréquences : <a href="https://github.com/rspeer/wordfreq">wordfreq</a>, données CC BY-SA 4.0. Mémoire : <a href="https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm">FSRS-6</a>. Seuils de niveau : Milton et Alexiou, 2009${selon("", " (mesurés sur l'anglais : en néerlandais, ton niveau est un ordre de grandeur)")}. Le test s'inspire du <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3356522">LexTALE</a>.</p></div></main>`;
 
 /* ============ actions ============ */
 const auHasard = (n, k, garde = () => true) => melange(MOTS.filter(m => (L.apprise(S.cards[m.w]) || L.suppose(S, m)) && garde(m))).slice(0, n).map(m => etape(k, L.varier(m, Math.random() * 3 | 0), { c: m.w }));
@@ -1043,10 +1171,10 @@ const A = {
   aller: d => { ui.sur = 0; if (d.v === "mots") ui.ouvert = null; aller(d.v); }, dire: d => { if (!S.set.son) return toast("La voix est coupée. Active-la dans les réglages."); dire(d.t, d.l); },
   atelier, eclair, hist, gram: d => gram(d.v), chat: () => aller("chat"), struct: () => aller("struct"),
   maitrise() { S.g[ui.gid] = L.noter({ a: AUJ() }, 4); sauver(); const g = gramNeuve(); g ? gram(g.id) : aller("struct"); },
-  forme(d) { const e = ui.file[ui.i], f = L.formes(e.w), ok = d.t === e.bon; ok ? (ui.ok++, vibre(1), combo++) : (ui.ko++, combo = 0, vibre(0)); compter("p"); sauver(); ui.rep = { v: d.t, html: `<div class="fb ${ok ? "ok" : "no"}" role="status"><b>${esc(e.bon)}</b><p>${[...new Set([f.base, f.s, f.passe, f.pp, f.ing])].map(esc).join(" · ")}</p></div>` }; rendre(); dire(e.bon); },
+  forme(d) { const e = ui.file[ui.i], f = L.formes(e.w), ok = d.t === e.bon; ok ? (ui.ok++, vibre(1), combo++) : (ui.ko++, combo = 0, vibre(0)); compter("p"); sauver(); ui.rep = { v: d.t, html: `<div class="fb ${ok ? "ok" : "no"}" role="status"><b>${esc(e.bon)}</b><p>${[...new Set([f.base, ...(f.ik ? [f.ik] : []), f.s, f.passe, f.pp, ...(f.ing ? [f.ing] : [])])].map(esc).join(" · ")}</p></div>` }; rendre(); dire(e.bon); },
   paire(d) {
     const e = ui.file[ui.i], p = ui.pa ||= { ok: [], ko: 0 }; p[d.c] = +d.n; if (d.c === "g") dire(e.l[d.n]);
-    if (p.g != null && p.d != null) { const ok = p.g === p.d; vibre(ok); if (ok) { p.ok.push(p.g); combo++; } else { p.ko++; combo = 0; } p.g = p.d = null; if (p.ok.length === e.l.length) { ui.ok += e.l.length; ui.ko += p.ko; compter("m"); sauver(); ui.rep = { html: "" }; } rendre(); if (!ok) $(".stage").classList.add("shake"); else $(".stage").style.animation = "none"; }
+    if (p.g != null && p.d != null) { const nom = i => PAR[e.l[i]].f.split(",")[0]; if (p.g !== p.d && nom(p.g) === nom(p.d)) { const a = e.d.indexOf(p.g), b = e.d.indexOf(p.d); [e.d[a], e.d[b]] = [e.d[b], e.d[a]]; p.d = p.g; } const ok = p.g === p.d; vibre(ok); if (ok) { p.ok.push(p.g); combo++; } else { p.ko++; combo = 0; } p.g = p.d = null; if (p.ok.length === e.l.length) { ui.ok += e.l.length; ui.ko += p.ko; compter("m"); sauver(); ui.rep = { html: "" }; } rendre(); if (!ok) $(".stage").classList.add("shake"); else $(".stage").style.animation = "none"; }
     else { rendre(); $(".stage").style.animation = "none"; }
   },
   hdire(d) { if (!S.set.son) return toast("La voix est coupée. Active-la dans les réglages."); dire(histoire.l.map(x => x[0].replaceAll("*", "")), d.l); }, hlire() { ui.h.lu = 1; rendre(); scrollTo(0, 0); }, hrelire() { ui.h.q = -1; rendre(); },
@@ -1054,21 +1182,21 @@ const A = {
   hquest() { synth?.cancel(); ui.h.q = ui.h.fait || 0; rendre(); scrollTo(0, 0); }, hrep(d) { const ok = d.t === histoire.q[ui.h.q].r; ok ? (ui.ok++, combo++) : (ui.ko++, combo = 0); vibre(ok); compter("e"); sauver(); ui.rep = { v: d.t }; rendre(); },
   hsuite() { ui.revoir = 0; ui.rep = null; ui.h.fait = ++ui.h.q; if (ui.h.q >= histoire.q.length) { ui.mode = "hist"; ui.touches = []; ui.neufs = []; ui.h = null; marque("hist"); envoyer(); return aller("fin"); } rendre(); },
   ec(d) { const e = ui.ec, ok = d.t === PAR[e.m].f; vibre(ok); if (ok) { e.s++; combo++; } else { e.fin -= 3000; combo = 0; } tirer(); rendre(); if (!ok) $(".stage").classList.add("shake"); },
-  bilan: debutBilan, bgo() { ui.B.go = 1; rendre(); const e = ui.B.file[0]; if (e.k === "ec") dire(e.q); }, btard() { oreille?.stop(); ui.B = null; if (bilans().length || !lire("mille.tard", 0)) toast("D'accord. On te le repropose demain."); ecrire("mille.tard", AUJ()); aller("home"); },
-  brep(d) { noteBilan(d.t === ui.B.file[ui.B.i].bon); }, bmem() { const e = ui.B.file[ui.B.i]; noteBilan(L.corriger($("#mot").value, PAR[e.w]).note > 1); }, bfin: finBilan, brefaire() { ui.B.par = null; rendre(); },
+  bilan: debutBilan, bgo() { ui.B.go = 1; rendre(); const e = ui.B.file[0]; if (e.k === "ec") dire(e.q); }, btard() { oreille?.stop(); ui.B = null; const dit = bilans().length || !lire("mille.tard", 0); ecrire("mille.tard", AUJ()); aller("home"); if (dit) toast("D'accord. On te le repropose demain."); },
+  brep(d) { noteBilan(d.t === ui.B.file[ui.B.i].bon); }, bmem() { const e = ui.B.file[ui.B.i]; noteBilan(corriger2($("#mot").value, PAR[e.w]).note > 1); }, bfin: finBilan, brefaire() { ui.B.par = null; rendre(); },
   becrit() { const t = $("#recit").value.trim().slice(0, 1500); if (!t) return toast("Écris au moins une phrase, ou passe."); ui.B.par = { texte: t, ecrit: 1, ...B.mesurer(t, 45) }; compter("p"); finBilan(); },
-  bparle() { if (oreille) return oreille.stop(); ui.B.micro = 1; rendre(); monologue(t => { const d = $("#direct"); if (d && ui.v === "bilan") d.textContent = t; }, (t, sec, err) => { if (ui.v !== "bilan" || !ui.B) return; ui.B.micro = 0; const m = B.mesurer(t, sec); if (err === "refus") toast("Pas de micro ici. Tu peux écrire à la place."); else if (!m.mots) toast("Je n'ai rien entendu. Réessaie."); else { ui.B.par = { texte: t.replace(/\s+/g, " ").trim().slice(0, 1500), sec, ...m }; compter("o"); } rendre(); }); },
+  bparle() { if (oreille) return oreille.stop(); ui.B.micro = 1; rendre(); monologue(t => { const d = $("#direct"); if (d && ui.v === "bilan") d.textContent = t; }, (t, sec, err) => { if (ui.v !== "bilan" || !ui.B) return; ui.B.micro = 0; const m = B.mesurer(t, sec); if (err === "refus") toast("Pas de micro ici. Tu peux écrire à la place."); else if (!m.mots) toast(MOTIF[err] || MOTIF.vide); else { ui.B.par = { texte: t.replace(/\s+/g, " ").trim().slice(0, 1500), sec, ...m }; compter("o"); sauver(); } rendre(); }); },
   test, seance, suite, micro, parle, juge: d => juger(+d.n), voir() { oreille?.stop(); ui.or = { ...ui.or, vu: 1 }; rendre(); $(".stage").style.animation = "none"; const e = ui.file[ui.i]; dire(e.w ? L.phrase(PAR[e.w]) : ORAL[e.p][1]); },
   oral() { lancer(auHasard(8, "oral", m => L.phrase(m).split(" ").length > 2), "libre"); }, testoral() { lancer(ORAL.map((_, p) => ({ k: "test", p })), "oral"); },
   ecrire() { oreille?.stop(); ui.file[ui.i].k = "type"; ui.or = null; rendre(); }, enparlant() { ui.file[ui.i].k = "oral"; ui.or = null; rendre(); },
   revoir() { const l = appris().slice(-5).map(m => m.w); Object.assign(ui, { mode: "jour", neufs: l, touches: l, ok: l.length, ko: 0, revoir: 1 }); aller("fin"); },
   regoral(d) { S.set = { ...S.set, oral: +d.n, t: Date.now() }; sauver(); rendre(); },
-  dicter(d, b) { if (oreille) return oreille.stop(); const z = $("#msg"), debut = z.value ? z.value.trim() + " " : ""; b.classList.add("live"); const met = t => { const m = $("#msg"); if (m) ui.brouillon = m.value = debut + t.trim(); }; ecouter(met, (l, err) => { b.classList.remove("live"); if (l[0]) met(l[0]); garderUI(); if (err === "refus") { rendre(); toast("Pas de micro ici. Utilise celui de ton clavier, réglé en anglais."); } else if (err) toast("Je n'ai rien entendu, réessaie."); }); }, zero() { S.test = { v: 0, f: 0, niv: "A1", parts: [], ph: 0, fx: { oui: 0, sur: 0 }, at: Date.now() }; sauver(); aller("home"); },
+  dicter(d, b) { if (oreille) return oreille.stop(); const z = $("#msg"), debut = z.value ? z.value.trim() + " " : ""; b.classList.add("live"); const met = t => { const m = $("#msg"); if (m) ui.brouillon = m.value = debut + t.trim(); }; ecouter(met, (l, err) => { b.classList.remove("live"); if (l[0]) met(l[0]); garderUI(); if (err === "refus") { rendre(); toast("Pas de micro ici. Utilise celui de ton clavier, réglé en " + selon("anglais.", "néerlandais.")); } else if (err) toast(MOTIF[err]); }); }, zero() { S.test = { v: 0, f: 0, niv: "A1", parts: [], ph: 0, fx: { oui: 0, sur: 0 }, at: Date.now() }; sauver(); aller("home"); },
   yn(d) { const T = ui.T, e = T.file[T.i], o = +d.n, c = e.b < 0 ? T.fx : T.bandes[e.b]; c.sur++; c.oui += o; if (o && e.b >= 0) T.oui.push(e.w); avancer(); },
   rep(d) { const T = ui.T, e = T.file[T.i], c = { sens: T.sens, phr: T.phrases, ec: T.ec }[e.k], ok = d.t === e.bon; c.sur++; c.ok += ok; if (e.k === "phr" && !ok && ++T.rate === 4) T.file.length = T.i + 1; avancer(); },
   sansson() { ui.T.file.length = ui.T.i + 1; resultat(); }, stopTest() { ui.T = null; aller(S.test ? "home" : "hello"); },
   pick(d) { repondre(d.t === L.cible(PAR[ui.file[ui.i].w]) ? 3 : 1, d.t); },
-  valider() { const e = ui.file[ui.i], m = PAR[e.w]; if (e.k === "build") { const v = (ui.pose || []).map(k => e.o[k]).join(" "); return repondre(L.norme(v) === L.norme(L.phrase(m)) ? 3 : 1, v); } const v = $("#mot").value, r = L.corriger(v, m); repondre(r.note, v, r.quoi); },
+  valider() { const e = ui.file[ui.i], m = PAR[e.w]; if (e.k === "build") { const v = (ui.pose || []).map(k => e.o[k]).join(" "); return repondre([L.phrase(m), ...(m.b || []), ...ordres(L.phrase(m), LG)].some(x => L.norme(x) === L.norme(v)) ? 3 : 1, v); } const v = $("#mot").value, r = corriger2(v, m); repondre(r.note, v, r.quoi); },
   poser(d) { (ui.pose ||= []).push(+d.n); dire(ui.file[ui.i].o[d.n]); rendre(); $(".stage").style.animation = "none"; }, retirer(d) { ui.pose.splice(+d.n, 1); rendre(); $(".stage").style.animation = "none"; },
   deja() { const w = ui.file[ui.i].w; S.cards[w] = L.noter({ a: AUJ(), k: 1 }, 4); ui.file = ui.file.filter((e, i) => i <= ui.i || e.w !== w); const m = L.choisirNouveaux(S, MOTS, 20).find(m => !ui.file.some(e => e.w === m.w)); if (m) { ui.file.splice(ui.i + 1, 0, etape("intro", m.w)); ui.file.splice(Math.min(ui.file.length, ui.i + 5), 0, etape("pick", m.w)); ui.file.push(produire("type", m.w, { g: 1 })); } sauver(); suite(); },
   quitter() { envoyer(); aller(["jour", "atelier", "gram"].includes(ui.mode) ? "home" : "ent"); }, muet() { S.set = { ...S.set, son: +!S.set.son, t: Date.now() }; synth?.cancel(); sauver(); const v = $("#mot")?.value; rendre(); if (v) $("#mot").value = v; toast(S.set.son ? "Voix activée" : "Voix coupée"); },
@@ -1078,13 +1206,13 @@ const A = {
   tri(d) { const w = ui.file[ui.i].w; if (+d.n) { S.cards[w] = L.noter({ a: AUJ(), k: 1 }, 4); ui.ok++; combo++; vibre(1); } else { S.cards[w] = { q: 1, t: Date.now() }; ui.ko++; combo = 0; } compter("m"); sauver(); if (+d.n) return suite(); ui.rep = { html: "" }; rendre(); toast("Ajouté à tes prochains mots"); },
   parler() { const l = auHasard(1, "x"); if (!l.length) return toast("Apprends d'abord quelques mots."); ui.pw = l[0].w; ui.ent = null; ui.micmsg = ""; aller("parler"); },
   filtre(d) { ui.fil = d.v; ui.q = ""; ui.max = 60; rendre(); }, mot(d) { ui.ouvert = ui.ouvert === d.t ? null : d.t; $("#liste").innerHTML = liste(); if (ui.ouvert) dire(L.phrase(PAR[d.t])); }, plus() { ui.max = (ui.max || 60) + 100; $("#liste").innerHTML = liste(); },
-  accent(d) { S.set = { ...S.set, acc: d.v, t: Date.now() }; voix = null; choisirVoix(); sauver(); rendre(); dire("Hello! Nice to meet you."); }, regson(d) { S.set = { ...S.set, son: +d.n, t: Date.now() }; sauver(); rendre(); },
+  accent(d) { S.set = { ...S.set, acc: d.v, t: Date.now() }; voix = null; choisirVoix(); sauver(); rendre(); dire(selon("Hello! Nice to meet you.", "Hallo! Leuk je te ontmoeten.")); }, regson(d) { S.set = { ...S.set, son: +d.n, t: Date.now() }; sauver(); rendre(); },
   efface() { if (!ui.sur) { ui.sur = 1; return rendre(); } S = { ...L.vide(), reset: Date.now(), set: S.set }; chat = null; ecrire("mille.chat", null); indexer(); sauver(); envoyer(); ui = { v: "hello" }; rendre(); },
   async sujet(d) { const [t, r] = SUJETS[d.n]; chat = { t, r, m: [] }; if (!await parlerA()) { chat = null; if (ui.v === "chat") rendre(); } }, neuf() { if (attente) return; chat = null; ecrire("mille.chat", null); rendre(); }, etendre: (d, b) => etendre(b)
 };
 A.descendre = () => $(".suitej").scrollIntoView({ behavior: calme.matches ? "auto" : "smooth" });
 A.tri0 = () => { const l = melange(MOTS.filter(m => L.suppose(S, m))).slice(0, 20); l.length ? lancer(l.map(m => ({ k: "tri", w: m.w })), "libre") : toast("Aucun mot à vérifier pour l'instant."); };
-app.addEventListener("click", ev => { const b = ev.target.closest("[data-a]"); if (!b || b.disabled || Date.now() - (b._glisse || 0) < 400) return; if (Date.now() - etapeA < (ui.v === "eclair" ? 160 : 380) && ["ses", "test", "bilan", "eclair", "hist"].includes(ui.v) && !/^(poser|retirer|paire|dire)$/.test(b.dataset.a)) return;   // un double appui ne doit jamais sauter une étape
+app.addEventListener("click", ev => { const b = ev.target.closest("[data-a]"); if (!b || b.disabled || Date.now() - (b._glisse || 0) < 400) return;    // un double appui ne doit jamais sauter une étape
   app.className = ""; const d = b.dataset, va = () => d.a === "tri" && d.n === undefined ? A.tri0() : A[d.a]?.(d, b); "plonge" in d ? plonger(va) : va(); });
 app.addEventListener("pointerdown", ev => { const b = ev.target.closest("button"); if (!b) return; const q = b.getBoundingClientRect(); b.style.setProperty("--x", ev.clientX - q.x + "px"); b.style.setProperty("--y", ev.clientY - q.y + "px"); });
 app.addEventListener("submit", ev => { ev.preventDefault(); if (ev.target.dataset.f === "mot") ui.v === "bilan" ? A.bmem() : A.valider(); else envoyerMsg(); });
@@ -1104,18 +1232,335 @@ addEventListener("keydown", ev => {
   if (ev.key === "Enter" && ui.v === "ses" && ev.target.tagName !== "BUTTON") { ev.preventDefault(); $("#go")?.click(); }
 });
 
+
+/* ============ proposition ============ */
+const tourne = (L0, H0) => { const r = H0 / 2, d = L0 - H0, arc = Math.PI * r, P = 2 * d + 2 * arc, im = []; for (let j = 0; j <= 96; j++) { let s = P * j / 96, x, y; if (s <= d) { x = r + s; y = 0; } else if (s <= d + arc) { const a = (s - d) / r; x = r + d + r * Math.sin(a); y = r - r * Math.cos(a); } else if (s <= 2 * d + arc) { x = r + d - (s - d - arc); y = H0; } else { const a = (s - 2 * d - arc) / r; x = r - r * Math.sin(a); y = r + r * Math.cos(a); } im.push({ transform: `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)` }); } return im; };
+const arretes = () => { for (const b of document.querySelectorAll("[data-tour]")) { b.insertAdjacentHTML("beforeend", '<span class="anneau"></span><span class="tour"><i></i></span>'); b.querySelector(".tour i").animate(tourne(b.offsetWidth, b.offsetHeight), { duration: 9000, iterations: Infinity, easing: "linear" }).startTime = -1500; } };
+const base = { apres: APRES.home, plan, tourner };
+const P = {}; // réglages de la proposition
+APRES.home = () => { base.apres(); arretes(); P.apres?.(); };
+// le reflet passe sur l'horizon toutes les 8 secondes ; P.image dessine ce qui suit le globe
+tourner = dt => { base.tourner(dt); terre.repos = false; const t = performance.now() / 1000; terre.reflet = -1.5 + (t % 8) / 8 * 4.4; P.image?.(t); };
+plan = v => v === "home" && P.plan ? P.plan(base.plan("home")) : base.plan(v);
+const pose0 = poserTerre; poserTerre = n => { if (terre) { terre.palette = P.palette || "argent"; terre.neon = P.neon ?? 1; } pose0(n); };
+const etapesJour = () => missions().slice(0, 3);
+/* ============ Voyage : les exercices d'origine, intacts, dans un nouvel habit ============ */
+// La méthode ne change pas : mêmes exercices, même ordre du jour, mêmes calculs. Ici : l'accueil, l'habit, la pause, le bouton « Discret / Je parle », et de quoi aller au bout des 30 minutes.
+const OBJECTIF = 30, minutes = () => Math.floor((S.days[AUJ()]?.s || 0) / 60);
+const teinte0 = teinte; teinte = () => ["home", "hello"].includes(ui.v) ? selon("#c9862e", "#2f6fe0") : teinte0();
+
+/* ---------- la pause : la séance quittée se reprend au même endroit, toute la journée ---------- */
+const GARDE = ["file", "i", "mode", "ok", "ko", "neufs", "touches", "gid", "gs", "revoir", "auto"], GUIDES = ["jour", "atelier", "gram", "plus"];
+const finirSans = u => { const garde = ui; ui = u; try { if (u.mode === "gram") finirGram(); const id = { jour: "mots", atelier: "atelier", gram: "gram" }[u.mode]; if (id) marque(id); } catch { } ui = garde; };   // toutes les réponses sont données : l'étape est faite, même si l'appli a été fermée avant « Continuer »
+// finie le soir, rouverte le lendemain : la leçon compte aussi, et l'étape va au jour où elle a été faite
+const finirHier = (u, j) => { const garde = ui, id = { jour: "mots", atelier: "atelier", gram: "gram" }[u.mode], d = S.days[j]; ui = u; try { if (u.mode === "gram") finirGram(); if (id && d) d.m = { ...d.m, [id]: (d.m?.[id] || 0) + 1 }; sauver(); } catch { } ui = garde; };
+const mettreEnPause = u => { if (GUIDES.includes(u.mode) && u.rep && u.file && u.i + 1 >= u.file.length) finirSans(u); else if (GUIDES.includes(u.mode) && u.file?.[u.i] && (u.i || u.rep)) ecrire("mille.pause", { j: AUJ(), ...Object.fromEntries(GARDE.map(k => [k, u[k]])), i: u.i + (u.rep ? 1 : 0) }); };
+const enPause = () => { const p = lire("mille.pause", null); return p?.j === AUJ() && seanceSaine(p) ? p : null; };
+{ const u = lire("mille.ui", null); if (u?.v === "ses" && ui.v === "home") { const j = L.jour(new Date(u.t)); if (j === AUJ()) mettreEnPause(u); else if (GUIDES.includes(u.mode) && u.rep && Array.isArray(u.file) && u.i + 1 >= u.file.length) finirHier(u, j); } }   // appli fermée depuis plus de deux heures, en pleine séance
+const quitter0 = A.quitter; A.quitter = () => { if (ui.v === "ses") mettreEnPause(ui); quitter0(); };
+A.reprendre = () => { const p = enPause(); if (!p) return rendre(); ecrire("mille.pause", null); combo = 0; Object.assign(ui, p, { rep: null, or: null, pose: [], pa: null }); delete ui.j; aller("ses"); jouer(); };
+const lancer0 = lancer; lancer = (e, m) => { if (GUIDES.includes(m)) ecrire("mille.pause", null); lancer0(e, m); };
+
+/* ---------- discret ou à voix haute : le réglage « Mes réponses », à portée de doigt ---------- */
+const voixHaute = () => (S.set.oral ?? 1) !== 0;
+// toucher deux fois rend exactement le réglage d'avant, et ce qui était tapé ou posé reste là
+A.voixhaute = () => {
+  const oui = !voixHaute(), n = oui ? S.set.avant || 2 : 0, ici = ui.file[ui.i], k0 = ici.k, saisie = $("#mot"); if (saisie) ici.tape = saisie.value; if (k0 === "build" && !ui.rep) ici.pose = ui.pose; S.set = { ...S.set, oral: n, avant: oui ? 0 : S.set.oral ?? 1, t: Date.now() };
+  ui.file.forEach((e, i) => { if (i < ui.i + (ui.rep ? 1 : 0)) return; const m = PAR[e.w]; if (!oui && e.k === "oral") { e.dit = e.etait ? 0 : 1; e.k = e.etait || (L.phrase(m).split(" ").length > 3 ? "build" : "type"); e.etait = 0; if (e.k === "build") e.o ||= tuiles(m); } else if (oui && ["type", "build"].includes(e.k) && (n === 2 || e.dit)) { e.etait = e.dit ? 0 : e.k; e.k = "oral"; } });
+  oreille?.stop(); ui.or = null; if (!ui.rep && ici.k !== k0) ui.pose = ici.k === "build" && ici.pose || []; sauver(); rendre(); const mot = $("#mot"); if (mot && ici.tape) mot.value = ici.tape; $(".stage").style.animation = "none"; toast(oui ? "Tu réponds à voix haute" : "Mode discret : tu réponds sans parler");
+};
+const regoral0 = A.regoral; A.regoral = d => { S.set = { ...S.set, avant: 0 }; regoral0(d); };
+const ses0 = VUES.ses; VUES.ses = () => ses0().replace('<button class="ico" data-a="muet"', `<span class="outils1"><button class="ico" data-a="voixhaute" aria-pressed="${voixHaute()}" aria-label="${voixHaute() ? "Passer en mode discret" : "Répondre à voix haute"}" style="${voixHaute() ? "" : "opacity:.35"}">${I.mic}</button><button class="ico" data-a="muet"`).replace("</button></div>\n", "</button></span></div>\n");
+
+/* ---------- l'accueil et la fin de séance ---------- */
+const jauge30 = () => { const m = minutes(); return `<div class="j30" role="img" aria-label="${m} minutes sur ${OBJECTIF}">${Array.from({ length: 6 }, (_, k) => `<i style="--w:${Math.max(0, Math.min(1, (m - k * 5) / 5)) * 100}%"></i>`).join("")}</div>`; };
+const pays1 = () => { if (LG === "nl" && (!terre || document.body.classList.contains("sanscarte"))) return `<b>Pays-Bas</b><span>${pl(appris().length, "mot")} sur ${MOTS.length}</span>`; const o = terre && escale(appris().length); return o ? `<b>${esc(o.n)}</b><span>${pl(o.fait, "mot")} sur ${o.m}</span>` : "<span>&nbsp;</span>"; };
+const poserTerre1 = poserTerre; poserTerre = n => { poserTerre1(n); const e = $(".pays1"); if (e && terre) e.innerHTML = pays1(); };
+const home0 = VUES.home; VUES.home = () => {
+  let h = home0(); if (!S.test) return h; const s = L.serie(S); if (s > 99) h = h.replace(`${I.prog}${s} j`, `${s} j`); const p = enPause(), m = minutes();
+  const carte1 = `<button class="escale arete" data-a="descendre" aria-label="Voir ta journée"><p class="pays1">${pays1()}</p><p><span>${m < OBJECTIF ? "Aujourd'hui" : "Journée pleine"}</span><span><b>${m}</b> sur ${OBJECTIF} min</span></p>${jauge30()}</button>`;
+  h = h.replace(/<button class="lieu"[\s\S]*?<\/button><\/section>/, () => carte1 + "</section>").replace(/<button class="go" data-plonge style="[^"]*"/, '<button class="go" data-tour data-plonge');
+  if (p) h = h.replace(/<h1>[\s\S]*?<\/h1><p class="sous">[\s\S]*?<\/p>/, () => `<h1><span>On reprend</span><span>où tu étais.</span></h1><p class="sous">${m < OBJECTIF ? `Encore ${pl(OBJECTIF - m, "minute")} aujourd'hui.` : "Journée pleine, le reste est du bonus."}</p>`).replace(/<button class="go" data-tour data-plonge[^>]*>[\s\S]*?<\/button>/, '<button class="go" data-tour data-plonge data-a="reprendre">Reprendre</button>');
+  return h;
+};
+const fin0 = VUES.fin; VUES.fin = () => {
+  if (!["jour", "atelier", "gram", "hist", "plus"].includes(ui.mode)) return fin0(); const m = minutes(), plein = m >= OBJECTIF; let h = fin0(); if (ui.mode === "plus" && plein && !prochaine()) h = h.replace(/<h1>[^<]*<\/h1>/, "<h1>Journée complète.</h1>");
+  const bloc = `<div class="jour1"><p><span>${plein ? "Une ville s'allume" : "Aujourd'hui"}</span><span><b>${m}</b> sur ${OBJECTIF} min</span></p>${jauge30()}</div>`; return /<div class="suite">|<p>Ta mémoire continue/.test(h) ? h.replace(/<div class="suite">|<p>Ta mémoire continue/, x => bloc + x) : h.replace(/<\/div>\s*<button class="btn"/, x => bloc + x);
+};
+/* ---------- la journée de 30 minutes : quand les étapes sont finies, le temps qui reste va aux phrases, à l'écoute et à l'oral ---------- */
+// Jamais plus de mots nouveaux : le plafond de dix ne bouge pas.
+const court = m => L.phrase(m).split(" ").length;
+const PLUS = [["oral", "Parler", "Traduis des phrases à voix haute", () => (S.set.oral ?? 1) !== 0], ["phrases", "Phrases en désordre", "Reconstruis la phrase, mot après mot", () => 1], ["dictee", "Dictée", "Écoute et écris les mots qui manquent", () => S.set.son], ["mots", "Rejouer mes mots", "Autres phrases, conjugaison, paires", () => duJour().length > 2]];
+TEINTES.plus = TEINTES.encore = "#149c94";
+const prochaine0 = prochaine; prochaine = () => { const p = prochaine0(); if (p || minutes() >= OBJECTIF || appris().length < 5) return p; const l = PLUS.filter(x => x[3]()), [v, t, s] = l[Math.floor(minutes() / 5) % l.length]; return { t, s, min: 5, a: "encore", v }; };
+const maintenant0 = maintenant; maintenant = (p, f) => p?.a === "encore" ? [`Encore<br>${pl(OBJECTIF - minutes(), "minute")}.`, `Tes étapes sont faites. Maintenant : ${p.t.toLowerCase()}.`, "Continuer"] : maintenant0(p, f);
+A.encore = d => ({ oral: () => lancer(auHasard(10, "oral", m => court(m) > 2), "plus"), phrases: () => lancer(auHasard(10, "build", m => court(m) > 3), "plus"), dictee: () => lancer(auHasard(10, "ecoute"), "plus"), mots: atelier })[d.v]();
+const apresSes = APRES.ses; APRES.ses = () => { apresSes(); arretes(); }; // le compteur grimpe sans changer la largeur du texte : l'horizon, calé dessous, ne bouge pas
+APRES.home = () => { const e = $(".sous b"); if (e) { e.style.display = "inline-block"; e.style.minWidth = e.offsetWidth + "px"; } base.apres(); arretes(); };
+const pied0 = pied; pied = (e, r) => pied0(e, r).replace(/class="btn( mic)?"( data-a="[a-z]+")( data-n="1")? id="go"/, (x) => x + " data-tour");
+/* ============ deux langues dans Mille : la bulle de verre, le passage de l'une à l'autre, les villes qui s'allument ============ */
+const LISTE = ["en", "nl"], NOMS = ["Anglais", "Néerlandais"];
+langues = () => `<nav class="langues" aria-label="Langue"><span class="lg">${NOMS.map((t, i) => `<button data-a="langue" data-l="${LISTE[i]}" aria-pressed="${LG === LISTE[i]}">${t}</button>`).join("")}</span><span class="lbulle" aria-hidden="true"></span><span class="lloupe" aria-hidden="true"><span class="lg">${NOMS.map(t => `<b>${t}</b>`).join("")}</span></span></nav>`;
+/* ---------- la bulle : un ressort, le même que les onglets de Série ---------- */
+const bl = { x: null, v: 0, but: 0, g: 0, tient: false, pas: 0, t: 0, W: 100, nav: null };
+const placerBulle = () => {
+  const s = bl.nav?.style; if (!s) return; const vif = Math.min(22, Math.abs(bl.v) * .022), w = bl.W + bl.g * 14 + vif, h = bl.g * 6 - vif * .14;
+  s.setProperty("--x", bl.x - (w - bl.W) / 2 + "px"); s.setProperty("--w", w + "px"); s.setProperty("--gy", h + "px"); s.setProperty("--m", 1 + bl.g * .13); s.setProperty("--g", bl.g);
+};
+function ticBulle(t) {
+  const dt = Math.min(.032, (t - bl.t) / 1000 || .016), k = bl.tient ? 520 : 300, c = bl.tient ? 40 : 25; bl.t = t;
+  for (let i = 0; i < 2; i++) { const d = dt / 2; bl.v += ((bl.but - bl.x) * k - bl.v * c) * d; bl.x += bl.v * d; bl.g += ((bl.tient ? 1 : 0) - bl.g) * Math.min(1, d * (bl.tient ? 16 : 9)); }
+  if (!bl.tient && Math.abs(bl.but - bl.x) < .2 && Math.abs(bl.v) < 2 && bl.g < .004) { bl.x = bl.but; bl.v = bl.g = bl.pas = 0; return placerBulle(); }
+  placerBulle(); bl.pas = requestAnimationFrame(ticBulle);
+}
+const animerBulle = () => { if (calme.matches) { bl.x = bl.but; bl.v = bl.g = 0; return placerBulle(); } if (!bl.pas) { bl.t = performance.now(); bl.pas = requestAnimationFrame(ticBulle); } };
+function brancherBulle() {
+  const n = $(".langues"); if (!n) { bl.nav = null; bl.tient = false; return; }
+  const W = (n.clientWidth - 6) / 2, chez = LISTE.indexOf(LG) * W; if (bl.x === null || W !== bl.W || !bl.pas && !bl.tient) { bl.x = chez; bl.v = bl.g = 0; }
+  bl.W = W; bl.nav = n; if (!bl.tient) bl.but = chez; placerBulle(); if (bl.x !== bl.but) animerBulle();
+  const doigt = e => e.clientX - n.getBoundingClientRect().left - 3, suivre = e => { bl.but = Math.max(-5, Math.min(W + 5, doigt(e) - W / 2)); animerBulle(); };
+  const lacher = e => { if (!bl.tient) return; bl.tient = false; const i = e.type === "pointercancel" ? LISTE.indexOf(LG) : Math.max(0, Math.min(1, Math.floor(doigt(e) / W))); bl.but = i * W; animerBulle(); changerLangue(LISTE[i]); };
+  n.onpointerdown = e => { if (e.button) return; e.stopPropagation(); bl.tient = true; try { n.setPointerCapture(e.pointerId); } catch { } charger("nl").catch(() => { }); suivre(e); };
+  n.onpointermove = e => { if (bl.tient) suivre(e); }; n.onpointerup = n.onpointercancel = lacher; n.oncontextmenu = e => e.preventDefault();
+}
+const rendre0 = rendre; rendre = () => { rendre0(); brancherBulle(); }; new ResizeObserver(() => { if (bl.nav?.isConnected && Math.abs((bl.nav.clientWidth - 6) / 2 - bl.W) > .5) brancherBulle(); }).observe(document.documentElement);
+
+/* ---------- changer de langue : chaque langue a sa progression, ses réglages, sa discussion ---------- */
+const PAQUETS = {}, charger = l => PAQUETS[l] ||= Promise.all([l === "nl" ? chargerNl() : 0, ...FICHIERS[l].map(u => fetch(u).then(x => { if (!x.ok) throw 0; return x.json(); }))]).then(x => x.slice(1)).catch(e => { delete PAQUETS[l]; throw e; });
+let passe = false;
+async function changerLangue(l) {
+  const reste = t => { bl.but = LISTE.indexOf(LG) * bl.W; animerBulle(); if (t) toast(t); };
+  if (l === LG || passe || plonge) return reste(); if (attente || ecrit) return reste("Claude écrit encore, attends une seconde."); passe = true; let r;
+  bl.but = LISTE.indexOf(l) * bl.W; animerBulle(); try { r = await charger(l); } catch { passe = false; return reste("Pas pu charger cette langue. Vérifie ta connexion."); }
+  if (terre && l === "nl") await Promise.race([terre.preparer(...PAYS).catch(() => { }), new Promise(o => setTimeout(o, 1200))]);   // sans sa carte, le néerlandais marche quand même
+  if (plonge || !["home", "hello"].includes(ui.v) || attente || ecrit) { passe = false; return reste(); }   // une séance a commencé entre-temps : elle gagne
+  sauver(); envoyer(); oreille?.stop(); synth?.cancel(); claudeVoix?.stop?.();
+  LG = l; try { localStorage.setItem(CLE_LG, l); } catch { }
+  poserContenu(); S = { ...etatNeuf(), ...lireS() }; ecrit1 = brutV1(); copier(); [BASE, GRAM] = r; indexer(); voix = null; choisirVoix(); combo = 0; chat = lire("mille.chat", null); histoire = lire("mille.hist", null);
+  montrerPays(); ui = { v: S.test ? "home" : "hello" }; vueAvant = "langue"; mouv = "fondu"; bl.but = LISTE.indexOf(l) * bl.W; document.body.dataset.lg = l; rendre(); scrollTo(0, 0); passe = false; nuage();
+}
+// une copie par jour et par langue, et une à la fin de chaque étape
+const copier = () => { if (sauvee) { const t = sauvee; sauvee = 0; setTimeout(() => toast(t), 900); } if (lire("mille.secours", null)?.j !== AUJ()) secourir(); };
+const marque0 = marque; marque = id => { marque0(id); secourir(); }; 
+// pour la sauvegarde à la main : les deux langues dans le même fichier, chacune fusionnée avec la sienne
+const etatDe = l => { if (l === LG) return S; try { const s = JSON.parse(localStorage.getItem(CLE + (l === "nl" ? "nl." : "") + "v1")); return entiere(s) ? s : null; } catch { return null; } };
+const ecrireDans = (l, f) => { if (l === LG) { f(S); indexer(); return sauver(); } const s = etatDe(l); if (!s) return; f(s); try { localStorage.setItem(CLE + (l === "nl" ? "nl." : "") + "v1", JSON.stringify(s)); } catch { } };   // écrire dans une langue précise, affichée ou non
+const rendreDe = (l, x) => { const n = L.fusionner(etatDe(l) || L.vide(), { ...L.vide(), ...x }); if (l === LG) { S = n; indexer(); sauver(); } else try { localStorage.setItem(CLE + (l === "nl" ? "nl." : "") + "v1", JSON.stringify(n)); } catch { } return Object.keys(n.cards).length; };
+copier();
+// la carte du pays : si elle manque encore, le globe se cache et elle arrive dès qu'elle est prête
+function montrerPays() { if (!terre?.montrer) return; const bon = terre.montrer(LG === "nl" ? "nl" : "monde"); document.body.classList.toggle("sanscarte", !bon); if (!bon) terre.preparer(...PAYS).then(() => { if (LG === "nl" && document.body.classList.contains("sanscarte")) { montrerPays(); if (pret) poserTerre(1); } }, () => { }); }
+A.langue = d => changerLangue(d.l); document.body.dataset.lg = LG;
+setTimeout(() => { charger("nl").catch(() => { }); terre?.preparer?.(...PAYS)?.catch?.(() => { }); }, 1500);   // prêt d'avance : le passage est immédiat
+
+/* ---------- la caméra : les Pays-Bas se regardent de près ---------- */
+// l'horizon se cale sous le texte, quels que soient l'écran et la vue : place du bord du globe, calculée
+const caler = (c, texte) => { const w = innerWidth, H = terre.cv.parentNode.clientHeight || innerHeight, k = Math.min(1, Math.max(.74, H / 874)), r = c.r * k * Math.min(1, 460 / w), i = c.inc * Math.PI / 180, s = Math.sin(i), n = Math.cos(i), haut = Math.tan(Math.atan2(-s, c.d + n) + Math.asin(1 / Math.sqrt(1 + 2 * n * c.d + c.d * c.d))) * r * w, e = $(texte), bas = e ? e.offsetTop + e.offsetHeight + 14 : H * .36; return { ...c, r, y: Math.min(.42, (bas + haut) / H - .5) }; };
+const PLANS_NL = { home: () => caler({ lon: 5.25, lat: 50.5 - Math.max(0, 874 - innerHeight) * .0078, d: .105, inc: 46, x: 0, r: 1.6 }, ".sous"), hello: () => ({ lon: 5.25, lat: 52.1, d: .11, inc: 12, x: 0, y: -.15, r: 1.5 }), fin: () => ({ lon: 5.25, lat: 52.1, d: .13, inc: 14, x: 0, y: -.24, r: 1.3 }) };
+Object.defineProperty(P, "palette", { get: () => selon("or", "delft") }); P.neon = .8; P.plan = b => caler(b, ".sous");
+const plan0 = plan; plan = v => LG === "nl" ? { ...(PLANS_NL[v] || PLANS_NL.fin)() } : plan0(v);
+// les Pays-Bas ne tournent pas : ils se balancent à peine, et reviennent si le doigt les pousse
+const tourner0 = tourner; tourner = dt => {
+  if (LG !== "nl") return tourner0(dt); const t = performance.now() / 1000; terre.repos = false; terre.reflet = -1.5 + (t % 8) / 8 * 4.4; if (prise) return;
+  elan *= Math.max(0, 1 - 4 * dt); terre.cam.lon += elan * .06 * dt + (5.25 + .22 * Math.sin(t * .24) - terre.cam.lon) * Math.min(1, dt * 1.1);
+};
+const hello0 = SCENES.hello; SCENES.hello = () => {
+  if (LG !== "nl" || document.body.classList.contains("sanscarte")) return hello0(); terre.etat({ appris: 270, lus: 0 }); const b = plan("hello"), a = vueAvant === "langue" ? { ...terre.cam } : { ...b, d: b.d * 2.2 }; terre.soleil = SOLEIL; if (calme.matches) return entre(b, b, 1);
+  filmer((t, dt) => { if (t < 2.2) entre(a, b, doux(t / 2.2)); else tourner(dt); });
+};
+
+/* ---------- une ville s'allume à chaque journée pleine ---------- */
+// toujours sur la terre déjà apprise : le point le plus lumineux qui n'est pas encore pris, à bonne distance des autres. Recalculé, jamais enregistré.
+function villes(l) {
+  const j = Object.keys(S.days).map(Number).filter(d => S.days[d].s >= OBJECTIF * 60).sort((a, b) => a - b), pris = [], loins = selon([.02, .012, .006, 0], [.0050, .0030, .0017, 0]).map(Math.cos), at = (q, k) => terre.phare[q * 3 + k];
+  for (const d of j) {
+    const n = l.filter(m => S.cards[m.w].a <= d).length, fin = Math.max(3, n ? parcelles(n - 1) + 1 : 1); let mieux = -1;
+    for (const loin of loins) { for (let q = 0; q < fin; q++) if (!pris.includes(q) && (mieux < 0 || terre.lumiere[q] > terre.lumiere[mieux]) && (pris.every(p => at(p, 0) * at(q, 0) + at(p, 1) * at(q, 1) + at(p, 2) * at(q, 2) <= loin))) mieux = q; if (mieux >= 0) break; }
+    if (mieux >= 0) pris.push(mieux);
+  }
+  return pris;
+}
+const allumer0 = allumer; allumer = e => { const l = allumer0(e); terre.villes(villes(l)); return l; };
+const villeDuJour = () => minutes() >= OBJECTIF && lire("mille.ville", 0) !== AUJ();
+const sceneFin = SCENES.fin; SCENES.fin = () => {
+  sceneFin(); if (!villeDuJour() || calme.matches || !terre.image) return; ecrire("mille.ville", AUJ()); terre.eveil = -3.4; const im = terre.image; terre.image = (t, dt) => { im(t, dt); terre.eveil = Math.min(9, terre.eveil + dt); };
+};
+/* ============ les passages : l'écran qui part et l'écran qui arrive bougent ensemble, comme sur iOS ============ */
+// Avant, l'ancien écran disparaissait d'un coup et le nouveau arrivait sur du vide. Rien ici ne touche aux données ; « Réduire les animations » coupe tout.
+const DOUX = RESSORT; let fant = null, fige = null;
+// une copie inerte de l'écran affiché, à la même hauteur de défilement ; le globe y est une photo
+function photographier() {
+  const m = app.firstElementChild; if (!m || calme.matches) return null;
+  const c = app.cloneNode(true), g = document.createElement("div"), v = app.querySelectorAll("input,textarea"), y = scrollY; c.className = "";
+  c.querySelectorAll("input,textarea").forEach((e, i) => e.value = v[i].value); for (const e of [c, ...c.querySelectorAll("[id]")]) e.removeAttribute("id"); c.querySelectorAll(".scene .terre").forEach(e => e.remove());
+  if (terre?.cv?.isConnected && y < innerHeight) try { const o = document.createElement("canvas"), k = Math.min(1, 900 / terre.cv.width); o.width = terre.cv.width * k; o.height = terre.cv.height * k; terre.dessiner(); o.getContext("2d").drawImage(terre.cv, 0, 0, o.width, o.height); o.className = "terre"; c.querySelector(".scene")?.prepend(o); } catch { }
+  g.className = "fantome"; g.inert = true; g.setAttribute("aria-hidden", "true"); c.style.setProperty("--haut", -y + "px"); g.append(c); return { g, stage: hauts(m), haut: m.getBoundingClientRect().top };
+}
+const hauts = m => { const s = m.querySelector(".stage"); return s && [...s.children].filter(e => e.getClientRects().length).map(e => e.getBoundingClientRect().top); };
+const partir = (g, images, ms, courbe = "cubic-bezier(.4,0,.6,1)") => { fant?.remove(); fant = g; document.body.append(g); g.animate(images, { duration: ms, easing: courbe, fill: "forwards" }).onfinish = () => { g.remove(); if (fant === g) fant = null; }; };
+const DEPARTS = { avance: [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate3d(-46px,0,0)" }], recule: [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate3d(46px,0,0)" }], fondu: [{ opacity: 1 }, { opacity: 0 }] };
+// le globe touche les bords : il grandit un peu au lieu de glisser, sinon son bord se voit ; le menu du bas, lui, ne bouge pas
+const eloigner = g => { g.querySelectorAll(".scene,.une").forEach(e => e.animate([{ transform: "none" }, { transform: "scale(1.035)" }], { duration: 210, easing: "ease-out", fill: "forwards" })); return DEPARTS.fondu; };
+const cleEtape = () => [ui.v, ui.i, ui.T?.i, ui.B?.i, ui.B?.go, ui.h?.q, ui.h?.lu, ui.ec?.m].join("|"); let etapeVue = "";
+const rendre1 = rendre; rendre = () => {
+  const sens = mouv, avant = etapeVue, p = pret && (sens || ["ses", "test", "bilan", "hist"].includes(ui.v)) ? photographier() : null; fant?.remove(); fant = null;
+  rendre1(); etapeVue = cleEtape(); if (!p) return;
+  if (sens) return partir(p.g, p.g.querySelector(".scene") ? eloigner(p.g) : DEPARTS[sens] || DEPARTS.fondu, sens === "fondu" ? 190 : 210, "cubic-bezier(.2,.5,.4,1)");
+  if (avant !== etapeVue) { p.g.classList.add("pas"); return partir(p.g, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translate3d(-26px,0,0)" }], 150, "cubic-bezier(.2,.5,.4,1)"); }   // question suivante
+  // même question, la correction arrive : le contenu glisse à sa nouvelle place au lieu de sauter
+  const s = app.querySelector(".stage"), h = s && hauts(app.firstElementChild); if (!h || !p.stage || s.classList.contains("shake")) return;
+  [...s.children].filter(e => e.getClientRects().length).forEach((e, i) => { const d = (p.stage[i] ?? p.stage.at(-1)) - h[i]; if (Math.abs(d) > 1 && Math.abs(d) < innerHeight) e.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 520, easing: DOUX }); });
+};
+/* ---------- la liste des mots : ce qui est en dessous descend, au lieu de sauter ---------- */
+const places = () => new Map([...app.querySelectorAll("#liste .w")].map(e => [e.dataset.t, e.getBoundingClientRect().top]));
+const mot0 = A.mot; A.mot = d => { const a = places(); mot0(d); if (calme.matches) return; for (const e of app.querySelectorAll("#liste .w")) { const h = a.get(e.dataset.t), y = e.getBoundingClientRect().top; if (h !== undefined && Math.abs(h - y) > 1 && y < innerHeight + 200) e.animate([{ transform: `translateY(${h - y}px)` }, { transform: "none" }], { duration: 460, easing: DOUX }); } };
+/* ---------- les choix des réglages : une pastille qui glisse d'un choix à l'autre ---------- */
+let segments = [];
+function pastilles() {
+  const n = [...app.querySelectorAll(".seg")].map((s, i) => {
+    const on = s.querySelector(".on"); if (!on) return null; s.classList.add("glisse"); const x = on.offsetLeft, w = on.offsetWidth, e = document.createElement("i"), a = segments[i]; e.className = "pastille"; e.style.cssText = `left:${x}px;width:${w}px;top:${on.offsetTop}px;height:${on.offsetHeight}px`; s.prepend(e);
+    if (a && (a.x !== x || a.w !== w) && !calme.matches) e.animate([{ transform: `translateX(${a.x - x}px)`, width: a.w + "px" }, { transform: "none", width: w + "px" }], { duration: 480, easing: DOUX }); return { x, w }; });
+  segments = n;
+}
+const apresReg = APRES.reg; APRES.reg = () => { apresReg?.(); if (vueReg !== "reg") segments = []; pastilles(); }; let vueReg = ""; const rendre2 = rendre; rendre = () => { rendre2(); vueReg = ui.v; };
+/* ============ finitions, d'après l'audit visuel du 31/12/2026 ============ */
+// un mot trop long rétrécit au lieu de se couper ; la ville s'efface derrière un texte ; la réponse touchée reste visible au-dessus de la correction
+function ajuster() {
+  for (const e of app.querySelectorAll(".word")) { e.style.fontSize = ""; const l = e.clientWidth, s = e.scrollWidth; if (s > l + 1) e.style.fontSize = Math.floor(parseFloat(getComputedStyle(e).fontSize) * l / s * .985) + "px"; }
+  const s = app.querySelector(".ses .stage"), pied = app.querySelector(".ses .foot"); delete document.body.dataset.devant; if (!s) return;
+  if (s.querySelector(".piege") && s.scrollHeight + pied.offsetHeight > innerHeight - s.offsetTop) s.classList.add("serre");
+  const v = $("#lignes").getBoundingClientRect(), bas = Math.max(0, ...[...s.querySelectorAll("p,h1,.word,.phr,.piege")].filter(e => e.textContent.trim()).map(e => e.getBoundingClientRect().bottom)); if (LG === "nl" && bas > v.top + v.height * .2) document.body.dataset.devant = 1;
+}
+const montrer = () => {
+  if (!ui.rep || ui.v !== "ses") return; const pied = app.querySelector(".foot"); if (!pied) return; const doux1 = calme.matches ? "auto" : "smooth";
+  if (getComputedStyle(pied).position !== "sticky") return pied.scrollIntoView({ block: "end", behavior: doux1 });
+  const l = [...app.querySelectorAll(".opt.no,.opt.ok")]; if (!l.length) return; const d = Math.max(...l.map(e => e.getBoundingClientRect().bottom)) + 10 - pied.getBoundingClientRect().top; if (d > 0) scrollBy({ top: d, behavior: doux1 });
+};
+const rendre3 = rendre; rendre = () => { rendre3(); ajuster(); montrer(); const c = app.querySelector(".chips .on"); if (c) c.parentNode.scrollLeft = c.offsetLeft - (c.parentNode.clientWidth - c.offsetWidth) / 2; };
+addEventListener("resize", () => requestAnimationFrame(ajuster)); document.fonts?.ready.then(ajuster);
+// vu de près, le pays tient entre le haut de l'écran et le texte, sur tous les téléphones
+const auDessus = (texte, haut, d, inc) => { const w = innerWidth, H = terre.cv.parentNode.clientHeight || innerHeight; let y = 0; for (let e = $(texte); e; e = e.offsetParent) y += e.offsetTop; const libre = Math.max(90, (y || H * .4) - haut - 8), px = Math.min(230, libre * .94); return { lon: 5.25, lat: 52.12, d, inc, x: 0, r: px * d / (.0478 * w), y: (haut + libre / 2) / H - .5 }; };
+PLANS_NL.fin = () => auDessus(".fin .mid h1", 56, .13, 10); PLANS_NL.hello = () => auDessus(".accueil .mid h1", 118, .11, 10);
+/* ============ solidité, d'après la chasse aux bugs du 31/12/2026 ============ */
+/* ---------- les doubles appuis : chaque écran ignore les appuis juste après son arrivée ---------- */
+const GARDES = { ses: 380, test: 380, bilan: 380, hist: 380, eclair: 160, fineclair: 1000, fin: 700, finbilan: 700, finoral: 700, res: 700, parler: 250 }; let gardeCle = "", gardeT = 0, nSeance = 0;
+const lancer1 = lancer; lancer = (e, m) => { nSeance++; lancer1(e, m); };   // une séance lancée depuis une autre, à la même question : c'est bien un nouvel écran
+const tropTot = () => { const e = Date.now() - gardeT; return e >= 0 && e < (GARDES[ui.v] || 0); };
+const rendre4 = rendre; rendre = () => { rendre4(); const c = [nSeance, ui.v, ui.i, !!ui.rep, !!ui.or?.vu, ui.T?.i, ui.B?.i, ui.B?.go, ui.ec?.m, ui.h?.q, ui.pw].join("|"); if (c !== gardeCle) { gardeCle = c; gardeT = Date.now(); } };
+// fin du défi : tant qu'on continue de taper à toute vitesse, le score reste ; une demi-seconde de calme et les boutons répondent
+app.addEventListener("pointerdown", () => { if (ui.v === "fineclair" && tropTot()) gardeT = Math.max(gardeT, Date.now() - 450); }, true);
+app.addEventListener("click", ev => { const b = ev.target.closest("[data-a]"); if (b && (plonge || tropTot() && !/^(poser|retirer|paire|dire)$/.test(b.dataset.a))) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
+app.addEventListener("submit", ev => { if (ev.target.dataset.f === "mot" && tropTot()) { ev.stopImmediatePropagation(); ev.preventDefault(); } }, true);
+/* ---------- ouvrir la séance seulement si on est toujours là où on l'a demandée ---------- */
+const plonger0 = plonger; plonger = suite => { const v = ui.v, l = LG; plonger0(() => { if (ui.v === v && LG === l) suite(); }); };
+/* ---------- quitter sur la toute dernière correction : c'est fini, pas en pause ---------- */
+const terminee = u => !!u.rep && Array.isArray(u.file) && u.i + 1 >= u.file.length;
+const quitter1 = A.quitter; A.quitter = () => { if (ui.v === "ses" && terminee(ui)) return suite(); quitter1(); };
+/* ---------- un point du mois par jour, jamais réécrit ---------- */
+const bilan0 = A.bilan; A.bilan = () => { if (S.b?.[AUJ()]) { aller("prog"); return toast("Ton point d'aujourd'hui est déjà fait."); } bilan0(); };
+/* ---------- effacer : deux gestes bien séparés, et une semaine pour changer d'avis ---------- */
+const ANNEXES = ["pause", "hist", "chat", "vu", "ville", "tard", "secours"]; let armeA = 0;
+A.efface = () => {
+  if (!ui.sur) { ui.sur = 1; armeA = Date.now(); return rendre(); } const e = Date.now() - armeA; if (e >= 0 && e < 1200) return;
+  const n = Object.keys(S.cards).length; if (n && n >= Object.keys(effaceRecent()?.S.cards || {}).length) ecrire("mille.efface", { j: AUJ(), S });   // une copie plus riche n'est jamais remplacée par une plus pauvre
+  S = { ...etatNeuf(), reset: Date.now(), set: S.set }; for (const k of ANNEXES) ecrire("mille." + k, null); chat = histoire = null; indexer(); sauver(); envoyer(); ui = { v: "hello" }; rendre(); scrollTo(0, 0);
+};
+const effaceRecent = () => { const e = lire("mille.efface", null); return e && entiere(e.S) && AUJ() - e.j >= 0 && AUJ() - e.j < 7 ? e : null; };
+A.desefface = () => {
+  const e = effaceRecent(); if (!e) return rendre(); const t = Date.now(), date = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, { ...v, t }]));   // redatées : plus récentes que l'effacement, elles reviennent aussi sur le compte
+  const r = { ...soigner(e.S, etatNeuf()).s, reset: S.reset || 0 }; for (const k of ["cards", "days", "g", "b"]) r[k] = date(r[k]); if (r.test) r.test = { ...r.test, at: t }; if (r.oral) r.oral = { ...r.oral, at: t };
+  S = L.fusionner(S, r);   // ce qui a été appris depuis l'effacement reste aussi
+  ecrire("mille.efface", null); indexer(); sauver(); envoyer(); secourir(); ui = { v: S.test ? "home" : "hello" }; rendre(); scrollTo(0, 0); toast("Ta progression est revenue.");
+};
+const hello1 = VUES.hello; VUES.hello = () => effaceRecent() ? hello1().replace(/<button class="btn ghost" data-a="zero">[^<]*<\/button>/, x => x + '<button class="btn ghost" data-a="desefface">Annuler l\'effacement</button>') : hello1();
+const reg1 = VUES.reg; VUES.reg = () => { const e = effaceRecent(); return e ? reg1().replace('<div class="set"><span>Tout effacer', x => `<div class="set"><span>Annuler l'effacement<small>Retrouve ${pl(Object.keys(e.S.cards).length, "mot")}. Possible pendant sept jours.</small></span><button class="btn quiet" style="width:auto;min-height:44px;font-size:calc(16*var(--u))" data-a="desefface">Retrouver</button></div>` + x) : reg1(); };
+/* ---------- deux fenêtres ouvertes : on fusionne, on n'écrase pas ---------- */
+const cleV1 = () => cleDe("mille.v1"), brutV1 = () => { try { return localStorage.getItem(cleV1()); } catch { return null; } }; let ecrit1 = brutV1();
+const reprendre1 = brut => { try { const o = JSON.parse(brut); if (entiere(o)) { S = L.fusionner(S, soigner(o, etatNeuf()).s); indexer(); return true; } } catch { } return false; };
+const sauver0 = sauver; sauver = () => { const b = brutV1(); if (b && ecrit1 && b !== ecrit1) reprendre1(b); sauver0(); ecrit1 = brutV1(); };
+addEventListener("storage", e => { if (e.key !== cleV1() || !e.newValue || e.newValue === ecrit1) return; if (reprendre1(e.newValue)) { ecrit1 = e.newValue; if (pret && ["home", "ent", "mots", "prog", "hello"].includes(ui.v)) { if (ui.v === "hello" && S.test) ui.v = "home"; rendre(); } } });
+/* ---------- mémoire pleine ou interdite : le dire, tout de suite ---------- */
+let alerte = 0; const alerter = () => { if (Date.now() - alerte < 45e3 && Date.now() >= alerte) return; alerte = Date.now(); setTimeout(() => toast("Attention : ta progression ne s'enregistre plus. La mémoire du téléphone est pleine ou bloquée."), 60); }; ecrire.rate = alerter;
+/* ---------- la fin de séance s'affiche même si le globe n'arrive pas ---------- */
+const poserTerre2 = poserTerre; poserTerre = n => { poserTerre2(n); if (ui.v === "fin") setTimeout(() => { if (ui.v === "fin" && !terre) $(".fin")?.classList.add("la"); }, 900); };
+/* ---------- quitter un test ou un point du mois déjà bien avancé : deux appuis ---------- */
+let sortieT = 0; const surDeSortir = () => { const e = Date.now() - sortieT; if (e >= 400 && e < 5000) return true; if (e < 0 || e >= 5000) { sortieT = Date.now(); toast("Touche encore la croix pour quitter. Il faudra tout refaire."); } return false; };
+const btard0 = A.btard; A.btard = d => { if (ui.v === "bilan" && ui.B?.i >= 3 && !surDeSortir()) return; btard0(d); };
+const stopTest0 = A.stopTest; A.stopTest = d => { if (ui.v === "test" && ui.T?.i >= 5 && !surDeSortir()) return; stopTest0(d); };
+/* ---------- le micro : une écoute finit toujours, même si le moteur n'annonce jamais sa fin ---------- */
+const question = () => nSeance + ":" + ui.i, parle0 = A.parle; A.parle = (d, b) => { if (oreille?.lacher && oreille.q !== question()) oreille.lacher(); parle0(d, b); };   // une écoute restée ouverte sur la question d'avant ne bloque pas la suivante
+const MOTIF = { vide: "Je n'ai rien entendu. Réessaie.", reseau: "Le micro a besoin d'internet. Vérifie ta connexion." };
+ecouter = (direct, fini) => {
+  synth?.cancel(); claudeVoix?.stop?.(); sessionAudio("play-and-record");
+  let clos = false, garde, moi = null, off = []; const dans = (ms, f) => { clearTimeout(garde); garde = setTimeout(f, ms); };
+  const clore = (l, err) => { if (clos) return; clos = true; clearTimeout(garde); off.forEach(f => f?.()); if (oreille === moi) oreille = null; sessionAudio("playback"); fini(l, err); };
+  if (dictee) {
+    let t = "", p = ""; const d = dictee, bilan = c => { const tout = (t + p).trim(), non = /not_granted|unavailable/.test(c); if (clos) return; if (non) { dictee = null; refus = !Reco; } clore(tout ? [tout] : [], tout ? null : non && refus ? "refus" : "vide"); };
+    const arreter = () => { dans(2500, () => bilan("")); d.stop(); };
+    off.push(d.onPartial(e => { p = e.text; direct(t + p); if (p) dans(1900, arreter); }), d.onFinal(e => { t += e.text; p = ""; direct(t); dans(1900, arreter); }), d.onState(e => e.state === "idle" && bilan(e.reason)));
+    oreille = moi = { stop: arreter }; dans(25e3, arreter); d.start({ language: LG + "-" + S.set.acc }).catch(e => bilan(e?.code));
+  } else if (Reco) {
+    const r = new Reco(); let l = [], cours = "", err = null; r.lang = LG + "-" + S.set.acc; r.interimResults = true; r.maxAlternatives = 4;
+    const fin = () => { const tout = l.length ? l : cours.trim() ? [cours.trim()] : []; clore(tout, tout.length ? null : err || "vide"); }, arreter = () => { dans(1500, () => { try { r.abort?.(); } catch { } fin(); }); try { r.stop(); } catch { } };
+    r.onresult = e => { const x = e.results[e.results.length - 1]; cours = [...e.results].map(y => y[0].transcript).join(" "); direct(cours); if (x.isFinal) l = [cours, ...[...x].map(a => a.transcript)]; dans(x.isFinal ? 2500 : 8000, arreter); };
+    r.onerror = e => { if (/not-allowed|service|capture|language/.test(e.error)) { refus = true; clore([], "refus"); } else if (e.error === "network") { err = "reseau"; fin(); } };
+    r.onend = fin; oreille = moi = { stop: arreter, q: question(), lacher: () => { try { r.abort?.(); } catch { } fin(); } }; dans(25e3, arreter); try { r.start(); } catch { refus = true; clore([], "refus"); }
+  } else clore([], "refus");
+};
+/* ---------- l'écran gardé en mémoire : vérifié champ par champ, il peut dater d'avant une mise à jour ---------- */
+const mot1 = x => typeof x === "string", suite1 = (x, f) => Array.isArray(x) && x.length > 0 && x.every(f), score1 = x => Array.isArray(x) && x.length === 2 && x.every(Number.isFinite), choix1 = (e, bon) => suite1(e.o, mot1) && e.o.includes(bon);
+function exoSain(e) {
+  if (!e || typeof e !== "object" || e.c && !PAR[e.c] || e.gr && !GRAM.some(g => g.id === e.gr)) return false; const m = PAR[e.w];
+  if (["pick", "build", "type", "oral", "ecoute", "intro", "tri", "forme"].includes(e.k) && !m) return false;
+  switch (e.k) {
+    case "type": case "oral": case "ecoute": case "intro": case "tri": return true;
+    case "pick": return choix1(e, L.cible(m));
+    case "build": return suite1(e.o, mot1) && L.phrase(m).split(" ").every(x => !L.norme(x) || e.o.some(t => L.norme(t) === L.norme(x)));   // la phrase a pu être corrigée depuis
+    case "forme": return mot1(e.bon) && choix1(e, e.bon) && !!selon(FORMES_EN, FORMES_NL)[e.q];
+    case "paires": return suite1(e.l, w => !!PAR[w]) && suite1(e.d, i => e.l[i] !== undefined) && new Set(e.d).size === e.l.length;
+    case "ami": return suite1(e.a, mot1) && e.a.length >= 4 && choix1(e, e.a[1]);
+    case "test": return !!ORAL[e.p];
+    case "regle": return GRAM.some(g => g.id === e.id);
+  }
+  return false;
+}
+function seanceSaine(u) {
+  try {
+    if (!Array.isArray(u.file) || !u.file[u.i] || !u.file.every(exoSain) || u.rep && typeof u.rep !== "object" || u.pa && !Array.isArray(u.pa.ok)) return false;
+    for (const k of ["neufs", "touches", "pose"]) if (!Array.isArray(u[k])) u[k] = []; for (const k of ["ok", "ko", "auto"]) if (!Number.isFinite(u[k])) u[k] = 0; if (u.mode === "gram" && !score1(u.gs)) u.gs = [0, 0];
+    u.pose = u.pose.filter(k => u.file[u.i].o?.[k] !== undefined); return true;
+  } catch { return false; }
+}
+const qcm1 = e => mot1(e.bon) && choix1(e, e.bon);
+function uiSaine() {
+  try {
+    if (!ui || !Object.hasOwn(VUES, ui.v)) return false; const T = ui.T, b = ui.B;
+    if (ui.v === "ses") return seanceSaine(ui);
+    if (ui.v === "parler") return (!ui.pw || !!PAR[ui.pw]) && (!ui.ent || suite1(ui.ent, Array.isArray));
+    if (ui.v === "bilan") return !!b?.file?.[b.i] && [b.mem, b.ph, b.ec].every(score1) && b.file.every(e => e?.k === "par" || (e?.k === "mem" ? !!PAR[e.w] : ["ph", "ec"].includes(e?.k) && mot1(e.q) && qcm1(e)));
+    if (ui.v === "test") return !!T?.file?.[T.i] && suite1(T.bandes, x => Number.isFinite(x?.oui) && Number.isFinite(x?.sur)) && T.bandes.length === BANDES.length && [T.fx, T.sens, T.phrases, T.ec].every(x => x && Number.isFinite(x.sur)) && Array.isArray(T.oui) && Array.isArray(T.faux) && !!T.bandes[T.b] && T.file.every(e => e?.k === "yn" ? mot1(e.w) && (e.b === -1 || !!T.bandes[e.b]) : ["sens", "phr", "ec"].includes(e?.k) && mot1(e.k === "sens" ? e.w : e.q) && qcm1(e));
+    return true;
+  } catch { return false; }
+}
+// si le premier affichage rate quand même : l'accueil, puis la dernière copie, avant de dire quoi que ce soit
+function premierRendu() {
+  const essais = [() => { }, () => { ui = { v: S.test ? "home" : "hello" }; }, () => { ecrire("mille.pause", null); }, () => { const c = lire("mille.secours", null); if (!entiere(c?.S)) throw Error("pas de copie"); decote(brutDe("mille.v1")); S = soigner(c.S, etatNeuf()).s; indexer(); ui = { v: S.test ? "home" : "hello" }; sauvee = "Ta progression était abîmée. Je l'ai reprise de la dernière copie."; copier(); }];
+  let raison; for (const f of essais) try { f(); return rendre(); } catch (e) { raison = e; console.error(e); } throw raison;
+}
+/* ---------- Entrée gardée enfoncée : un appui, une seule action ---------- */
+addEventListener("keydown", e => { if (e.repeat && e.key === "Enter" && e.target.tagName !== "TEXTAREA") { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
 /* ============ version installée : sauvegarde et mises à jour ============ */
 A.sauvegarde = () => {
   document.querySelector("dialog.sauv")?.remove();
-  const d = document.createElement("dialog"), texte = JSON.stringify({ mille: 1, S }), f = new File([texte], "mille-" + new Date().toLocaleDateString("sv") + ".json", { type: "application/json" });
+  const d = document.createElement("dialog"), texte = JSON.stringify({ mille: 1, S: etatDe("en"), nl: etatDe("nl") }), f = new File([texte], "mille-" + new Date().toLocaleDateString("sv") + ".json", { type: "application/json" });
   let partage = false; try { partage = !!navigator.canShare?.({ files: [f] }); } catch { }
   d.className = "sauv"; d.innerHTML = `<h2>Sauvegarde</h2><p class="mut sm">Garder ta progression :</p>${partage ? '<button class="btn quiet" data-q="fichier">Enregistrer un fichier</button>' : ""}<button class="btn quiet" data-q="copie">Copier en texte</button><p class="mut sm" style="margin-top:20px">Récupérer une progression : choisis le fichier, ou colle le texte.</p><input type="file" accept=".json,.txt,application/json,text/plain" aria-label="Fichier de sauvegarde"><textarea aria-label="Texte de sauvegarde" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><button class="btn" data-q="rendre">Récupérer</button><button class="btn ghost" data-q="fermer">Fermer</button>`;
   const z = d.querySelector("textarea");
   const rendreS = () => {
-    let o = null; try { o = JSON.parse(z.value.trim()); if (typeof o.json === "string") o = JSON.parse(o.json); o = o.S || o; } catch { }
+    let o = null, nl = null; try { o = JSON.parse(z.value.trim()); nl = o.nl || null; if (typeof o.json === "string") o = JSON.parse(o.json); o = o.S || o; } catch { }
     const objet = x => x && typeof x === "object" && !Array.isArray(x);
     if (!objet(o) || !objet(o.cards) || !objet(o.days)) return toast("Ce n'est pas une sauvegarde de Mille, ou elle est incomplète.");
-    S = L.fusionner(S, { ...L.vide(), ...o }); indexer(); sauver(); voix = null; choisirVoix(); d.close(); ui = { v: S.test ? "home" : "hello" }; rendre(); scrollTo(0, 0); toast("Progression récupérée : " + pl(Object.keys(S.cards).length, "mot"));
+    const n = rendreDe("en", o) + (nl ? rendreDe("nl", nl) : 0); voix = null; choisirVoix(); d.close(); ui = { v: S.test ? "home" : "hello" }; rendre(); scrollTo(0, 0); toast("Progression récupérée : " + pl(n, "mot"));
   };
   d.querySelector("input").onchange = async e => { const x = e.target.files[0]; if (x) { z.value = await x.text(); rendreS(); } };
   d.onclick = async e => {
@@ -1132,14 +1577,15 @@ A.sauvegarde = () => {
 if (!/iPhone|iPad|Mac/.test(navigator.userAgent)) document.head.append(Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" }));
 window.claude?.use?.("sample").then(s => { sample = s; if (s && pret && ["home", "ent"].includes(ui.v)) rendre(); }); window.claude?.use?.("dictation").then(d => { dictee = d; if (d && ["chat", "ses"].includes(ui.v) && pret && !oreille && !$("#mot")?.value) rendre(); }); window.claude?.use?.("tts").then(t => claudeVoix = t);
 try {
-  const [a, b] = await Promise.all(["./mots.json", "./structures.json"].map(u => fetch(u).then(x => { if (!x.ok) throw 0; return x.json(); })));
+  const [a, b] = await Promise.all(FICHIERS[LG].map(u => fetch(u).then(x => { if (!x.ok) throw 0; return x.json(); })));
   BASE = a; GRAM = b; indexer(); choisirVoix();
-  const sync = nuage();
+  PAQUETS[LG] ||= Promise.resolve([a, b]); const sync = nuage();
   // téléphone neuf : on attend la progression du compte avant de proposer le test
   if (!S.test && !ui.T) await Promise.race([sync, new Promise(r => setTimeout(r, 9000))]);
+  if (!uiSaine()) ui = { v: "home" }; if (ui.B) ui.B.micro = 0;
   if (!S.test && !["test"].includes(ui.v)) ui.v = "hello"; else if (ui.v === "hello" || ui.v === "ses" && !ui.file?.[ui.i] || ui.v === "bilan" && !ui.B || /^(fin|eclair|nl)/.test(ui.v)) ui.v = "home";
-  pret = true; rendre();
-} catch { app.innerHTML = `<div class="blue full"><div class="in col"><div class="logo">Mille</div><h1 style="margin:40px 0 16px">Les mots n'ont pas pu être chargés.</h1><p style="margin-bottom:24px">Vérifie ta connexion. Ta progression est en sécurité.</p><button class="btn" onclick="location.reload()">Réessayer</button></div></div>`; }
+  pret = true; window.milleVit = 1; if (replie) toast("Le néerlandais n'a pas pu être chargé. Tu es en anglais."); premierRendu();
+} catch (e) { console.error(e); window.milleVit = 1;  app.innerHTML = `<div class="blue full"><div class="in col"><div class="logo">Mille</div><h1 style="margin:40px 0 16px">Les mots n'ont pas pu être chargés.</h1><p style="margin-bottom:24px">Vérifie ta connexion. Ta progression est en sécurité.</p><button class="btn" onclick="location.reload()">Réessayer</button>${LG === "nl" ? `<button class="btn ghost" onclick="localStorage.setItem('${CLE_LG}','en');location.reload()">Continuer en anglais</button>` : ""}</div></div>`; }
 </script>
 </body>
 </html>
